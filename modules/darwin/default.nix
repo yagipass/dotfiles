@@ -55,6 +55,7 @@
       show-process-indicators = true;
       show-recents = false;
       mru-spaces = false;
+      wvous-br-corner = 1;
     };
     finder = {
       AppleShowAllExtensions = true;
