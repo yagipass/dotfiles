@@ -15,6 +15,7 @@ let
     ./agent-skills.nix
     ./atuin.nix
     ./aws.nix
+    ./cf.nix
     ./claude
     ./codex
     ./direnv.nix
