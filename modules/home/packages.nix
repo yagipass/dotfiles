@@ -49,6 +49,7 @@ in
     with pkgs;
     [
       gnupg
+      curl
       ffmpeg
       jq
       nkf
