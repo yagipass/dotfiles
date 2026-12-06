@@ -62,6 +62,6 @@ int main(int argc, char **argv) {
     close(scratch[i]);
   }
 
-  execv(argv[sep + 1], &argv[sep + 1]);
+  execvp(argv[sep + 1], &argv[sep + 1]);
   die(argv[sep + 1], errno);
 }

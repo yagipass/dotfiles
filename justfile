@@ -190,6 +190,7 @@ secrets:
     tmp="$(mktemp)"
     op inject --in-file templates/caddy-cloudflare-token.tpl > "$tmp"
     sudo install -m 0400 -o _caddy -g _caddy "$tmp" /var/lib/caddy/cloudflare-token
+    sudo /bin/launchctl kickstart -k system/org.nixos.caddy
     rm -f "$tmp"
     tmp=""
     echo "rendered /var/lib/caddy/cloudflare-token"
