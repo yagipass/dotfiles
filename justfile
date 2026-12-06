@@ -156,7 +156,7 @@ switch-home:
 switch-darwin:
   nh darwin switch . -H {{darwin_config}}
 
-# Render config files from 1Password and, on macOS, store the Caddy token in the System keychain.
+# Render config files from 1Password, including Caddy's Cloudflare token on macOS.
 secrets:
   #!/usr/bin/env bash
   set -euo pipefail
@@ -187,8 +187,12 @@ secrets:
   render oci-config.tpl "$HOME/.oci/config"
   render oci-readonly.pem.tpl "$HOME/.oci/oci-readonly.pem"
   if [[ "{{os()}}" == macos ]]; then
-    op inject --in-file templates/caddy-keychain.tpl | sudo security -i
-    echo "stored caddy-cloudflare in the System keychain"
+    tmp="$(mktemp)"
+    op inject --in-file templates/caddy-cloudflare-token.tpl > "$tmp"
+    sudo install -m 0400 -o _caddy -g _caddy "$tmp" /var/lib/caddy/cloudflare-token
+    rm -f "$tmp"
+    tmp=""
+    echo "rendered /var/lib/caddy/cloudflare-token"
   fi
 
 # Delete old Nix generations and unused store paths.

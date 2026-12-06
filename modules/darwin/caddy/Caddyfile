@@ -4,7 +4,12 @@
 }
 
 https://localhost.yagipass.me, https://*.localhost.yagipass.me {
-	bind 127.0.0.1
+	bind fd/3 {
+		protocols h1 h2
+	}
+	bind fdgram/4 {
+		protocols h3
+	}
 	tls {
 		dns cloudflare {env.CF_API_TOKEN}
 	}
