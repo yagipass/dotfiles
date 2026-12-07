@@ -12,9 +12,9 @@ nix eval --json ".#checks.$system" --apply builtins.attrNames |
   xargs nix path-info --recursive | sort -u >"$tmp/closure"
 
 served_by() {
-  xargs -r nix path-info --store "$1" --json --json-format 1 <"$2" \
-    2> >(grep -v -e "^don't know how to build these paths:" -e '^  /nix/store/' >&2) |
-    jq -r 'to_entries[] | select(.value != null) | .key' | sort -u >"$3"
+  xargs -r nix-store --store "$1" --check-validity --print-invalid <"$2" |
+    sort -u >"$tmp/invalid"
+  comm -23 "$2" "$tmp/invalid" >"$3"
 }
 
 served_by https://cache.nixos.org "$tmp/closure" "$tmp/upstream"
