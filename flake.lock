@@ -477,11 +477,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1796484128,
-        "narHash": "sha256-6N30yjYP2mPXBJEs8+YFj7R7P4bPaF5sqUdW/QsGzJo=",
+        "lastModified": 1796616018,
+        "narHash": "sha256-3EsQsHHLYKbIJoK5rqXFTus753hn7UABAMgiS+Llv8o=",
         "owner": "yagipass",
         "repo": "nestodo",
-        "rev": "e52ec19d316dcdb1e703faa423ab8030317aabab",
+        "rev": "9f259ead0e76fb927d58a5b531de6088b91b2d18",
         "type": "github"
       },
       "original": {
