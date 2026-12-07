@@ -21,7 +21,7 @@ update:
   @just update-{{host}}
 
 # Update every input regardless of host (used by CI).
-update-all: update-flake _update-node-packages _update-jmc _update-gh-infra _update-jactionlint _update-redmine-cli _update-zabrze _update-cccc _update-caddy fmt
+update-all: update-flake _update-node-packages _update-jmc _update-pnpm _update-gh-infra _update-jactionlint _update-redmine-cli _update-zabrze _update-cccc _update-caddy fmt
 
 # Update flake.lock only.
 update-flake:
@@ -32,6 +32,9 @@ update-node-packages: _update-node-packages fmt lint
 
 # Update Nix-wrapped JDK Mission Control.
 update-jmc: _update-jmc fmt lint
+
+# Update Nix-wrapped pnpm.
+update-pnpm: _update-pnpm fmt lint
 
 # Update Nix-wrapped gh-infra.
 update-gh-infra: _update-gh-infra fmt lint
@@ -70,6 +73,11 @@ _update-node-packages:
 [private]
 [working-directory("packages/jdk-mission-control")]
 _update-jmc:
+  bun run update.ts
+
+[private]
+[working-directory("packages/pnpm")]
+_update-pnpm:
   bun run update.ts
 
 [private]

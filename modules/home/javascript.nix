@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   registries = {
@@ -32,7 +37,10 @@ in
       };
     };
 
-    pnpm.enable = true;
+    pnpm = {
+      enable = true;
+      package = pkgs.callPackage ../../packages/pnpm/package.nix { };
+    };
 
     zsh.initContent = lib.mkAfter ''
       _work_npm_registry() {
