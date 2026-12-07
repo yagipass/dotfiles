@@ -15,6 +15,7 @@ let
     ./agent-skills.nix
     ./atuin.nix
     ./aws.nix
+    ./ccusage.nix
     ./cf.nix
     ./claude
     ./codex
@@ -64,7 +65,6 @@ in
       bottom
     ]
     ++ [
-      llmAgents.ccusage
       vbtm
       ajmx
       nestodo
