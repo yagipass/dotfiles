@@ -175,6 +175,7 @@
               redmine-cli = pkgs.callPackage ./packages/redmine-cli/package.nix { };
               cccc = pkgs.callPackage ./packages/cccc/package.nix { };
               caddy = pkgs.callPackage ./packages/caddy/package.nix { };
+              pnpm = pkgs.callPackage ./packages/pnpm/package.nix { };
             }
             // lib.optionalAttrs (system == darwin.system) {
               inherit (import ./packages/node { inherit pkgs; }) chrome-devtools-mcp;
@@ -208,6 +209,7 @@
                 jactionlint
                 redmine-cli
                 cccc
+                pnpm
                 ;
             }
             // lib.optionalAttrs (system == darwin.system) {
