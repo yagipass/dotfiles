@@ -13,15 +13,15 @@ let
     x86_64-linux = "linux-x64-musl";
   };
   hashes = {
-    darwin-arm64 = "sha256-O3GooM8/G9uNZcLQa/VFdSAe5KYrfsVo6HSvXDECJ2A=";
-    linux-x64-musl = "sha256-aaKQvF8QV0usYQhrlpyQL3PZecah2BBwYAupVAjKu+g=";
+    darwin-arm64 = "sha256-Il6hPTCthR+ac+9xr7W5niNRbW7FO6U/F2bTcO8PPhw=";
+    linux-x64-musl = "sha256-v/lF0FGx5++E/AdTRHd8u60cBWb5F0uOzrWd0qY7RjA=";
   };
   inherit (stdenvNoCC.hostPlatform) system;
   asset = assets.${system} or (throw "pnpm: unsupported system ${system}");
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "pnpm";
-  version = "12.26.0";
+  version = "12.28.0";
   __structuredAttrs = true;
 
   src = fetchurl {
