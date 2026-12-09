@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   username,
   homeDirectory,
@@ -21,6 +22,10 @@
   xdg.enable = true;
 
   nix.assumeXdg = isDarwin;
+
+  xdg.configFile."nix/nix.conf".text = ''
+    !include ${config.xdg.configHome}/nix/access-tokens.conf
+  '';
 
   programs.home-manager.enable = true;
 
