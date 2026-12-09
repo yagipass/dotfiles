@@ -189,6 +189,7 @@ secrets:
   render git-allowed-signers.tpl "$config_home/git/allowed_signers"
   render work.zsh.tpl "$config_home/zsh/work.zsh"
   render personal.zsh.tpl "$config_home/zsh/personal.zsh"
+  render nix-access-tokens.conf.tpl "$config_home/nix/access-tokens.conf"
   render maven-settings.xml.tpl "$HOME/.m2/work-settings.xml"
   render mavenrc.tpl "$HOME/.mavenrc"
   render work.gradle.tpl "$HOME/.gradle/init.d/work.gradle"
