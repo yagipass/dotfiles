@@ -50,6 +50,11 @@
         from = "chrome-devtools-mcp";
         path = "chrome-devtools-cli";
       };
+      inspect-in-devtools = {
+        from = "chrome-devtools-mcp";
+        path = "inspect-in-devtools";
+        agents = [ "claude" ];
+      };
     };
 
     targets = {
