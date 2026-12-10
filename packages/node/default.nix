@@ -43,9 +43,9 @@ in
 {
   chrome-devtools-mcp = mkNpmPackage {
     pname = "chrome-devtools-mcp";
-    version = "1.15.0";
-    hash = "sha256-GDxK+3abB6yl3Z7N6cbpUYRXJyumqxEGo0eKI/e0afY=";
-    npmDepsHash = "sha256-pMxliMvb9cOuDCQOnz6pDpHt7C43wWa33lszDBhbb8U=";
+    version = "1.16.0";
+    hash = "sha256-VeFe66iwIRPcJLBoTnj6T2Mj4oBHZ/FQT1rMqb4QeYE=";
+    npmDepsHash = "sha256-exeXrrQzcLNhJoXsPih4KcPgpQPQONjjiRpGYoc771k=";
     description = "Chrome DevTools MCP server and CLI";
     homepage = "https://github.com/ChromeDevTools/chrome-devtools-mcp";
   };
