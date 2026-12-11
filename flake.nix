@@ -179,6 +179,7 @@
             }
             // lib.optionalAttrs (system == darwin.system) {
               inherit (import ./packages/node { inherit pkgs; }) chrome-devtools-mcp;
+              launchd-socket-exec = pkgs.callPackage ./packages/launchd-socket-exec/package.nix { };
             };
 
             devShells.default = pkgs.mkShellNoCC {
@@ -213,7 +214,7 @@
                 ;
             }
             // lib.optionalAttrs (system == darwin.system) {
-              inherit (self'.packages) chrome-devtools-mcp caddy;
+              inherit (self'.packages) chrome-devtools-mcp caddy launchd-socket-exec;
               home = homeConfiguration.activationPackage;
               darwin = darwinConfiguration.system;
             }
