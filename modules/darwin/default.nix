@@ -74,6 +74,7 @@
       "com.superlogical.rex" = {
         "rex.developer-mode-enabled" = true;
         "Workspace.experiments.usesNewQuickSwitcher" = true;
+        "Workspace.prefersGeneratedTitles" = false;
       };
     };
   };
