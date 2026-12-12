@@ -73,8 +73,12 @@
       };
       "com.superlogical.rex" = {
         "rex.developer-mode-enabled" = true;
+        "Workspace.experiments.isAdvancedAppearanceEnabled" = true;
         "Workspace.experiments.usesNewQuickSwitcher" = true;
         "Workspace.prefersGeneratedTitles" = false;
+        "Workspace.usesAdvancedCustomization" = true;
+        "Workspace.windowBlurPercent" = 50;
+        "Workspace.windowTransparencyPercent" = 80;
       };
     };
   };
