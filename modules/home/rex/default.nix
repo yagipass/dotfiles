@@ -6,8 +6,6 @@
 
   programs.zsh.initContent = ''
     if [[ -n "$REX_BIN_DIR" ]]; then
-      export CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1
-
       _rex_title() {
         printf '\e]2;%s\a' "''${(V)1}"
       }
@@ -18,9 +16,15 @@
         local -a cmd=(''${(z)1})
         _rex_title "''${(%):-%1~} ''${cmd[1]:t}"
       }
+      _rex_session_name() {
+        (( ZSH_SUBSHELL )) && return
+        rex --timeout 1s session rename "''${(%):-%1~}" &>/dev/null
+      }
       autoload -Uz add-zsh-hook
       add-zsh-hook precmd _rex_title_precmd
       add-zsh-hook preexec _rex_title_preexec
+      add-zsh-hook chpwd _rex_session_name
+      _rex_session_name
     fi
   '';
 }
