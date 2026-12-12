@@ -18,7 +18,9 @@
       }
       _rex_session_name() {
         (( ZSH_SUBSHELL )) && return
-        rex --timeout 1s session rename "''${(%):-%1~}" &>/dev/null
+        local name
+        name=$(git rev-parse --show-toplevel 2>/dev/null) && name=''${name:t} || name=''${(%):-%1~}
+        rex --timeout 1s session rename "$name" &>/dev/null
       }
       autoload -Uz add-zsh-hook
       add-zsh-hook precmd _rex_title_precmd
