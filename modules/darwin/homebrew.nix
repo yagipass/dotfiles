@@ -28,6 +28,7 @@
       "karabiner-elements"
       "microsoft-office-businesspro"
       "obsidian"
+      "rex-app"
       "slack"
       "tailscale-app"
       "vicinae"

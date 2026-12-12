@@ -66,9 +66,20 @@
       FXPreferredViewStyle = "Nlsv"; # list view
     };
 
-    # No dedicated nix-darwin option exists for this.
-    CustomUserPreferences."com.apple.dock" = {
-      enterMissionControlByTopWindowDrag = false;
+    # No dedicated nix-darwin options exist for these.
+    CustomUserPreferences = {
+      "com.apple.dock" = {
+        enterMissionControlByTopWindowDrag = false;
+      };
+      "com.superlogical.rex" = {
+        "rex.developer-mode-enabled" = true;
+        "Workspace.experiments.isAdvancedAppearanceEnabled" = true;
+        "Workspace.experiments.usesNewQuickSwitcher" = true;
+        "Workspace.prefersGeneratedTitles" = false;
+        "Workspace.usesAdvancedCustomization" = true;
+        "Workspace.windowBlurPercent" = 50;
+        "Workspace.windowTransparencyPercent" = 80;
+      };
     };
   };
 
