@@ -77,8 +77,7 @@
         "Workspace.experiments.usesNewQuickSwitcher" = true;
         "Workspace.prefersGeneratedTitles" = false;
         "Workspace.usesAdvancedCustomization" = true;
-        "Workspace.windowBlurPercent" = 50;
-        "Workspace.windowTransparencyPercent" = 80;
+        "Workspace.windowTransparencyPercent" = 50;
       };
     };
   };
