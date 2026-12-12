@@ -40,6 +40,7 @@ let
     ./karabiner
     ./nh.nix
     ./omniwm
+    ./rex
     ./vicinae
   ];
 in
