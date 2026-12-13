@@ -1,13 +1,16 @@
-{ config, ... }:
-
-let
-  goPath = "${config.xdg.dataHome}/go";
-in
 {
-  programs.go = {
-    enable = true;
-    env.GOPATH = goPath;
-  };
+  flake.modules.homeManager.base =
+    { config, ... }:
 
-  home.sessionPath = [ "${goPath}/bin" ];
+    let
+      goPath = "${config.xdg.dataHome}/go";
+    in
+    {
+      programs.go = {
+        enable = true;
+        env.GOPATH = goPath;
+      };
+
+      home.sessionPath = [ "${goPath}/bin" ];
+    };
 }

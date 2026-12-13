@@ -1,17 +1,21 @@
-{ pkgs, nestodo-desktop, ... }:
-
+{ inputs, ... }:
 {
-  home.packages = with pkgs; [
-    cyberduck
-    keycastr
-    drawio
-    dbeaver-bin
-    (callPackage ../../packages/jdk-mission-control/package.nix { })
-    nestodo-desktop
-  ];
+  flake.modules.homeManager.darwin =
+    { pkgs, ... }:
 
-  targets.darwin.copyApps = {
-    enable = true;
-    directory = "Applications/Home Manager Apps";
-  };
+    {
+      home.packages = with pkgs; [
+        cyberduck
+        keycastr
+        drawio
+        dbeaver-bin
+        (callPackage ../../packages/jdk-mission-control/package.nix { })
+        inputs.nestodo.packages.${pkgs.stdenv.hostPlatform.system}.nestodo-desktop
+      ];
+
+      targets.darwin.copyApps = {
+        enable = true;
+        directory = "Applications/Home Manager Apps";
+      };
+    };
 }

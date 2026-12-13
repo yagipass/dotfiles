@@ -1,19 +1,22 @@
-{ config, ... }:
-
 {
-  programs.atuin = {
-    enable = true;
-    enableZshIntegration = true;
+  flake.modules.homeManager.base =
+    { config, ... }:
 
-    flags = [ "--disable-up-arrow" ];
+    {
+      programs.atuin = {
+        enable = true;
+        enableZshIntegration = true;
 
-    settings = {
-      store_failed = false;
-      search_mode = "fuzzy";
-      enter_accept = false;
-      secrets_filter = true;
-      logs.dir = "${config.xdg.stateHome}/atuin/logs";
-      ai.enabled = false;
+        flags = [ "--disable-up-arrow" ];
+
+        settings = {
+          store_failed = false;
+          search_mode = "fuzzy";
+          enter_accept = false;
+          secrets_filter = true;
+          logs.dir = "${config.xdg.stateHome}/atuin/logs";
+          ai.enabled = false;
+        };
+      };
     };
-  };
 }

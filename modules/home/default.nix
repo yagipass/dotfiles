@@ -1,32 +1,28 @@
 {
-  config,
-  lib,
-  username,
-  homeDirectory,
-  isDarwin,
-  ...
-}:
+  flake.modules.homeManager.base =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
 
-{
-  imports = [ ./packages.nix ];
+    {
+      home.stateVersion = "26.05";
 
-  home = {
-    inherit username homeDirectory;
-    stateVersion = "26.05";
-  };
+      home.sessionPath = lib.mkBefore [
+        "$HOME/.local/bin"
+      ];
 
-  home.sessionPath = lib.mkBefore [
-    "$HOME/.local/bin"
-  ];
+      xdg.enable = true;
 
-  xdg.enable = true;
+      nix.assumeXdg = pkgs.stdenv.hostPlatform.isDarwin;
 
-  nix.assumeXdg = isDarwin;
+      xdg.configFile."nix/nix.conf".text = ''
+        !include ${config.xdg.configHome}/nix/access-tokens.conf
+      '';
 
-  xdg.configFile."nix/nix.conf".text = ''
-    !include ${config.xdg.configHome}/nix/access-tokens.conf
-  '';
+      programs.home-manager.enable = true;
 
-  programs.home-manager.enable = true;
-
+    };
 }

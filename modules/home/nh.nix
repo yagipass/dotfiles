@@ -1,8 +1,11 @@
-{ dotfilesPath, ... }:
-
 {
-  programs.nh = {
-    enable = true;
-    flake = dotfilesPath;
-  };
+  flake.modules.homeManager.darwin =
+    { config, ... }:
+
+    {
+      programs.nh = {
+        enable = true;
+        flake = config.dotfilesPath;
+      };
+    };
 }
