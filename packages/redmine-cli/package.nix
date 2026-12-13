@@ -8,17 +8,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "redmine-cli";
-  version = "2.20.3";
+  version = "2.20.4";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "aarondpn";
     repo = "redmine-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-egXlq5BsXyA2rXy8AvHZ1oCjPX1MHSNReuGSWunRg9A=";
+    hash = "sha256-5yG0aafTGD2oH6tMJxkemLvxrqk69pCRB/DXsSFoJk0=";
   };
 
-  vendorHash = "sha256-0r29hKzOat2I+twxqaOKt8EHtMU0WExHmNhmZyNAaD4=";
+  vendorHash = "sha256-wAr5h9lkHUgRH9uje12d/Mwn6+1Bf/Xk1TX9f6BaPvg=";
 
   subPackages = [ "cmd/redmine" ];
 
