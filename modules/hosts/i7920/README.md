@@ -69,14 +69,14 @@ The file can contain hardware addresses, so do not commit it.
 
 These must match before you install:
 
-| Information              | Expected                                                                                   |
-| ------------------------ | ------------------------------------------------------------------------------------------ |
-| `fw_platform_size`       | `64`. An error means that the USB drive was booted in legacy mode                          |
-| Secure Boot              | Disabled                                                                                   |
-| Disk                     | `/dev/nvme0n1` is the SN520, with one EFI System partition and about 250 GiB free          |
-| GPUs                     | Intel at `0000:00:02.0` and NVIDIA at `0000:01:00.0`                                       |
-| Network                  | The Wi-Fi and Ethernet devices each show `Kernel driver in use`                            |
-| Generated kernel modules | Note every `availableKernelModules`, `kernelModules`, and `extraModulePackages` for step 5 |
+| Information              | Expected                                                                          |
+| ------------------------ | --------------------------------------------------------------------------------- |
+| `fw_platform_size`       | `64`. An error means that the USB drive was booted in legacy mode                 |
+| Secure Boot              | Disabled                                                                          |
+| Disk                     | `/dev/nvme0n1` is the SN520, with one EFI System partition and about 250 GiB free |
+| GPUs                     | Intel at `0000:00:02.0` and NVIDIA at `0000:01:00.0`                              |
+| Network                  | The Wi-Fi and Ethernet devices each show `Kernel driver in use`                   |
+| Generated kernel modules | `availableKernelModules` and `kernelModules` match `boot` in `default.nix`        |
 
 These are still unknown and decide later changes to `default.nix`:
 
@@ -152,13 +152,7 @@ findmnt -R /mnt
    sudo --preserve-env=NIX_CONFIG nix run nixpkgs#git -- clone https://github.com/yagipass/dotfiles.git "$repo"
    ```
 
-2. Add the kernel modules from step 2 that `default.nix` does not set yet, and commit them after the first boot.
-
-   ```sh
-   sudo nano "$repo/modules/hosts/i7920/default.nix"
-   ```
-
-3. Install, then set the user password.
+2. Install, then set the user password.
 
    ```sh
    sudo --preserve-env=NIX_CONFIG nixos-install --flake "$repo#i7920"

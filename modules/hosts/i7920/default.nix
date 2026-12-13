@@ -32,15 +32,27 @@ in
           nixpkgs.hostPlatform = hostSystem;
           system.stateVersion = "26.11";
 
-          boot.loader = {
-            efi = {
-              canTouchEfiVariables = true;
-              efiSysMountPoint = "/efi";
-            };
-            systemd-boot = {
-              enable = true;
-              xbootldrMountPoint = "/boot";
-              configurationLimit = 10;
+          boot = {
+            initrd.availableKernelModules = [
+              "xhci_pci"
+              "ahci"
+              "nvme"
+              "usbhid"
+              "usb_storage"
+              "sd_mod"
+              "rtsx_usb_sdmmc"
+            ];
+            kernelModules = [ "kvm-intel" ];
+            loader = {
+              efi = {
+                canTouchEfiVariables = true;
+                efiSysMountPoint = "/efi";
+              };
+              systemd-boot = {
+                enable = true;
+                xbootldrMountPoint = "/boot";
+                configurationLimit = 10;
+              };
             };
           };
 
