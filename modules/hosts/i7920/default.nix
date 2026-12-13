@@ -80,7 +80,10 @@ in
             };
           };
 
-          services.xserver.videoDrivers = [ "nvidia" ];
+          services.xserver = {
+            videoDrivers = [ "nvidia" ];
+            xkb.layout = "jp";
+          };
 
           nixpkgs.config.allowUnfreePackages = [
             "nvidia-x11"

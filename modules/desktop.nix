@@ -8,7 +8,6 @@ in
     { config, ... }:
     {
       networking.networkmanager.enable = true;
-      security.rtkit.enable = true;
 
       users.users.${config.host.username} = {
         isNormalUser = true;
