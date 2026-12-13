@@ -148,7 +148,7 @@ findmnt -R /mnt
 
    ```sh
    export NIX_CONFIG='experimental-features = nix-command flakes'
-   repo=/mnt/home/miyagi/ghq/github.com/yagipass/dotfiles
+   repo=/mnt/home/yagipass/ghq/github.com/yagipass/dotfiles
    sudo --preserve-env=NIX_CONFIG nix run nixpkgs#git -- clone https://github.com/yagipass/dotfiles.git "$repo"
    ```
 
@@ -162,7 +162,7 @@ findmnt -R /mnt
 
    ```sh
    sudo --preserve-env=NIX_CONFIG nixos-install --flake "$repo#i7920"
-   sudo nixos-enter --root /mnt -c 'chown -R miyagi:users /home/miyagi && passwd miyagi'
+   sudo nixos-enter --root /mnt -c 'chown -R yagipass:users /home/yagipass && passwd yagipass'
    ```
 
 ## 6. After the first boot

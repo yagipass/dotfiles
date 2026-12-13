@@ -9,8 +9,8 @@ let
   inherit (config.flake) modules;
   hostSystem = "x86_64-linux";
   host = {
-    username = "miyagi";
-    homeDirectory = "/home/miyagi";
+    username = "yagipass";
+    homeDirectory = "/home/yagipass";
   };
   vfatOptions = [
     "fmask=0077"
