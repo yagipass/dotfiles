@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ inputs, ... }:
 {
   perSystem =
     {
@@ -29,11 +29,6 @@
       }
       // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
         inherit (self'.packages) chrome-devtools-mcp caddy;
-        home = config.flake.homeConfigurations.default.activationPackage;
-        darwin = config.flake.darwinConfigurations.macos.system;
-      }
-      // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-        wsl = config.flake.nixosConfigurations.wsl.config.system.build.toplevel;
       };
     };
 }

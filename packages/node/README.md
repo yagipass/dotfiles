@@ -24,4 +24,4 @@ The script does not format or build. Run `just update-node-packages` from the re
 - `pname` contains only `A-Za-z0-9._+-`. For scoped packages, put the scoped name in `npmName` and the unscoped name in `pname`.
 - Tarballs come from `https://registry.npmjs.org/<npmName>/-/<pname>-<version>.tgz`. The registry is fixed to npmjs.org through a temporary npmrc with `ignore-scripts=true`.
 - `<npmName>@<version>` must be an exact version on the registry. Ranges and dist-tags are not accepted.
-- Do not change the line endings of the generated `package-lock.json`. `npmDepsHash` is computed from its contents, so `nix build` fails with a hash mismatch otherwise. This is why git runs with `core.autocrlf = false` in `modules/home/git.nix`.
+- Do not change the line endings of the generated `package-lock.json`. `npmDepsHash` is computed from its contents, so `nix build` fails with a hash mismatch otherwise. This is why git runs with `core.autocrlf = false` in `modules/git.nix`.
