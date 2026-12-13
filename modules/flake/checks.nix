@@ -20,6 +20,7 @@
             '';
         inherit (self'.packages)
           zabrze
+          ite8291r3-ctl
           gh-infra
           jactionlint
           redmine-cli

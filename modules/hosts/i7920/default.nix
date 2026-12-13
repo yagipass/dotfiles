@@ -24,6 +24,7 @@ in
     modules = [
       modules.nixos.base
       modules.nixos.desktop
+      modules.nixos.i7920
       (
         { config, ... }:
         {

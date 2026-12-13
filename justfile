@@ -29,7 +29,7 @@ update:
   @just update-{{host}}
 
 # Update every input regardless of host (used by CI).
-update-all: update-flake _update-node-packages _update-jmc _update-pnpm _update-gh-infra _update-jactionlint _update-redmine-cli _update-zabrze _update-cccc _update-caddy fmt
+update-all: update-flake _update-node-packages _update-jmc _update-pnpm _update-gh-infra _update-jactionlint _update-redmine-cli _update-zabrze _update-ite8291r3-ctl _update-cccc _update-caddy fmt
 
 # Update flake.lock only.
 update-flake:
@@ -55,6 +55,9 @@ update-redmine-cli: _update-redmine-cli fmt lint
 
 # Update Nix-wrapped zabrze.
 update-zabrze: _update-zabrze fmt lint
+
+# Update Nix-wrapped ite8291r3-ctl.
+update-ite8291r3-ctl: _update-ite8291r3-ctl fmt lint
 
 # Update Nix-wrapped cccc.
 update-cccc: _update-cccc fmt lint
@@ -106,6 +109,10 @@ _update-redmine-cli:
 [private]
 _update-zabrze:
   nix-update --flake zabrze --use-github-releases --version-regex '^v([0-9.]+)$'
+
+[private]
+_update-ite8291r3-ctl:
+  nix-update --flake ite8291r3-ctl --version-regex '^v([0-9.]+)$'
 
 [private]
 _update-cccc:
