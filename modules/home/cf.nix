@@ -1,7 +1,10 @@
-{ pkgs, ... }:
-
 {
-  home.packages = [ pkgs.cf ];
+  flake.modules.homeManager.base =
+    { pkgs, ... }:
 
-  home.sessionVariables.CF_SEND_TELEMETRY = "false";
+    {
+      home.packages = [ pkgs.cf ];
+
+      home.sessionVariables.CF_SEND_TELEMETRY = "false";
+    };
 }

@@ -1,7 +1,11 @@
-{ llmAgents, ... }:
-
+{ inputs, ... }:
 {
-  home.packages = [ llmAgents.ccusage ];
+  flake.modules.homeManager.base =
+    { pkgs, ... }:
 
-  home.sessionVariables.CCUSAGE_TELEMETRY_DISABLED = "1";
+    {
+      home.packages = [ inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.ccusage ];
+
+      home.sessionVariables.CCUSAGE_TELEMETRY_DISABLED = "1";
+    };
 }

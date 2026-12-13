@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/yagipass/dotfiles/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yagipass/dotfiles/actions/workflows/ci.yml)
 
-My dotfiles for macOS and NixOS-WSL, managed with nix-darwin and Home Manager. `flake.nix` defines the outputs and `justfile` is the entry point for day-to-day operations.
+My dotfiles for macOS and NixOS-WSL, managed with nix-darwin and Home Manager. `flake.nix` imports every `.nix` file under `modules/` as a [flake-parts](https://flake.parts) module, and `justfile` is the entry point for day-to-day operations.
 
-The checkout location must match `dotfilesPath` in `flake.nix`.
+The checkout location must match `dotfilesPath` in `modules/flake/hosts.nix`.
 
 - macOS: `~/ghq/github.com/yagipass/dotfiles`
 - NixOS-WSL: `~/ghq/github.com/yagipass/dotfiles`
