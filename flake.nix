@@ -1,5 +1,5 @@
 {
-  description = "MacOS and NixOS-WSL dotfiles";
+  description = "macOS and NixOS dotfiles";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";

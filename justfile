@@ -2,12 +2,12 @@ set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 
 home_config := env("HOME_CONFIG", "default")
 darwin_config := env("DARWIN_CONFIG", "macos")
-nixos_config := env("NIXOS_CONFIG", "wsl")
+nixos_config := env("NIXOS_CONFIG", if `uname -n` == "i7920" { "i7920" } else { "wsl" })
 
 host := if os() == "macos" {
   "macos"
 } else if os() == "linux" {
-  "wsl"
+  "nixos"
 } else {
   "unsupported"
 }
@@ -58,7 +58,7 @@ update-caddy: _update-caddy fmt lint
 update-macos: _update-node-packages update-flake _update-caddy fmt lint
 
 [private]
-update-wsl: update-flake fmt lint
+update-nixos: update-flake fmt lint
 
 [private]
 update-unsupported:
@@ -120,7 +120,7 @@ build:
 build-macos: build-node-packages build-home build-darwin
 
 [private]
-build-wsl:
+build-nixos:
   nh os build . -H {{nixos_config}}
 
 [private]
@@ -148,7 +148,7 @@ switch:
 switch-macos: switch-darwin switch-home
 
 [private]
-switch-wsl:
+switch-nixos:
   nh os switch . -H {{nixos_config}}
 
 [private]

@@ -2,14 +2,15 @@
 
 [![CI](https://github.com/yagipass/dotfiles/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yagipass/dotfiles/actions/workflows/ci.yml)
 
-My dotfiles for macOS and NixOS-WSL, managed with nix-darwin and Home Manager. `justfile` is the entry point for day-to-day operations.
+My dotfiles for macOS, NixOS-WSL, and a NixOS desktop, managed with nix-darwin and Home Manager. `justfile` is the entry point for day-to-day operations.
 
-Every `.nix` file under `modules/` is a [flake-parts](https://flake.parts) module for one feature. Each feature adds its settings to the `base`, `macos`, or `wsl` profile, and `modules/hosts/` builds each machine from those profiles.
+Every `.nix` file under `modules/` is a [flake-parts](https://flake.parts) module for one feature. Each feature adds its settings to the `base`, `macos`, `wsl`, or `desktop` profile, and `modules/hosts/` builds each machine from those profiles.
 
 The checkout location must match `dotfilesPath` in `modules/host.nix`.
 
 - macOS: `~/ghq/github.com/yagipass/dotfiles`
 - NixOS-WSL: `~/ghq/github.com/yagipass/dotfiles`
+- NixOS desktop: `~/ghq/github.com/yagipass/dotfiles`
 
 ## Usage
 
@@ -77,6 +78,10 @@ Assumes NixOS-WSL, 1Password for Windows, and 1Password CLI for Windows are alre
    item = "git-personal-signing-key"
    vault = "dotfiles"
    ```
+
+## NixOS desktop setup
+
+Follow [modules/hosts/i7920](modules/hosts/i7920/README.md) to install NixOS next to Windows on `i7920`.
 
 ## License
 
