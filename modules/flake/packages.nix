@@ -2,6 +2,7 @@
   perSystem = { pkgs, lib, ... }: {
     packages = {
       zabrze = pkgs.callPackage ../../packages/zabrze/package.nix { };
+      ite8291r3-ctl = pkgs.callPackage ../../packages/ite8291r3-ctl/package.nix { };
       gh-infra = pkgs.callPackage ../../packages/gh-infra/package.nix { };
       jactionlint = pkgs.callPackage ../../packages/jactionlint/package.nix { };
       redmine-cli = pkgs.callPackage ../../packages/redmine-cli/package.nix { };

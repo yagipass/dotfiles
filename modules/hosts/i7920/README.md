@@ -84,7 +84,7 @@ These are still unknown and decide later changes to `default.nix`:
 | -------------------------------------- | ---------------------------------------------------- |
 | Bluetooth adapter in `lsusb`           | Whether it needs extra firmware                      |
 | Sound cards                            | Whether the speakers and microphone need extra setup |
-| Input devices                          | Fn keys and keyboard backlight                       |
+| Input devices                          | Fn keys                                              |
 | GPU of each output in `/sys/class/drm` | How to drive external displays                       |
 | `mem_sleep`                            | Suspend mode                                         |
 | Firmware errors in the kernel log      | Missing firmware                                     |
@@ -180,7 +180,7 @@ findmnt -R /mnt
 3. Choose Fcitx 5 in "System Settings → Keyboard → Virtual Keyboard" to type Japanese.
 4. In 1Password, enable "Settings → Developer → Integrate with 1Password CLI" and "Use the SSH agent", then run `just secrets` in the checkout.
 
-The hardware clock is kept in local time, as Windows expects.
+The hardware clock is kept in local time, as Windows expects. The keyboard backlight is turned off at boot and after resume.
 
 ## Go back to Windows only
 
