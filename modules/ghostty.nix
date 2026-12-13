@@ -1,3 +1,12 @@
+let
+  settings = {
+    background-opacity = "0.8";
+    background-blur-radius = 20;
+    copy-on-select = true;
+    clipboard-read = "deny";
+    clipboard-write = "allow";
+  };
+in
 {
   flake.modules = {
     darwin.macos = {
@@ -9,14 +18,9 @@
         enable = true;
         package = null; # installed as a Homebrew cask
 
-        settings = {
-          background-opacity = "0.8";
-          background-blur-radius = 20;
+        settings = settings // {
           macos-titlebar-style = "transparent";
           macos-window-shadow = true;
-          copy-on-select = true;
-          clipboard-read = "deny";
-          clipboard-write = "allow";
 
           keybind = [
             # \x02 is the herdr prefix key (C-b).
@@ -44,6 +48,11 @@
           ];
         };
       };
+    };
+
+    homeManager.desktop.programs.ghostty = {
+      enable = true;
+      inherit settings;
     };
   };
 }

@@ -2,12 +2,20 @@ set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 
 home_config := env("HOME_CONFIG", "default")
 darwin_config := env("DARWIN_CONFIG", "macos")
-nixos_config := env("NIXOS_CONFIG", "wsl")
+nixos_config := env("NIXOS_CONFIG", if os() != "linux" {
+  ""
+} else if `uname -r` =~ '(?i)microsoft|wsl' {
+  "wsl"
+} else if `uname -n` == "i7920" {
+  "i7920"
+} else {
+  ""
+})
 
 host := if os() == "macos" {
   "macos"
-} else if os() == "linux" {
-  "wsl"
+} else if nixos_config != "" {
+  "nixos"
 } else {
   "unsupported"
 }
@@ -58,11 +66,14 @@ update-caddy: _update-caddy fmt lint
 update-macos: _update-node-packages update-flake _update-caddy fmt lint
 
 [private]
-update-wsl: update-flake fmt lint
+update-nixos: update-flake fmt lint
 
 [private]
-update-unsupported:
-  @echo "unsupported OS: {{os()}}" >&2
+update-unsupported: _unsupported
+
+[private]
+_unsupported:
+  @echo "unsupported host: $(uname -n) ({{os()}}); set NIXOS_CONFIG to select a NixOS configuration by name" >&2
   @exit 1
 
 [private]
@@ -120,13 +131,11 @@ build:
 build-macos: build-node-packages build-home build-darwin
 
 [private]
-build-wsl:
+build-nixos:
   nh os build . -H {{nixos_config}}
 
 [private]
-build-unsupported:
-  @echo "unsupported OS: {{os()}}" >&2
-  @exit 1
+build-unsupported: _unsupported
 
 # Build Home Manager activation package.
 build-home:
@@ -148,13 +157,11 @@ switch:
 switch-macos: switch-darwin switch-home
 
 [private]
-switch-wsl:
+switch-nixos:
   nh os switch . -H {{nixos_config}}
 
 [private]
-switch-unsupported:
-  @echo "unsupported OS: {{os()}}" >&2
-  @exit 1
+switch-unsupported: _unsupported
 
 # Apply Home Manager configuration.
 switch-home:

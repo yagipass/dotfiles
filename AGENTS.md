@@ -18,10 +18,11 @@ nix fmt
 nix flake check
 ```
 
-When changing the NixOS-WSL configuration from macOS, also run:
+When changing a NixOS configuration from macOS, also run:
 
 ```sh
 nix eval .#nixosConfigurations.wsl.config.system.build.toplevel.drvPath
+nix eval .#nixosConfigurations.i7920.config.system.build.toplevel.drvPath
 ```
 
 Never run any `switch` command without an explicit request from the user. Changes that touch no Nix files do not need the validation above.

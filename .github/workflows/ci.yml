@@ -75,3 +75,33 @@ jobs:
         env:
           CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
         run: bash .github/scripts/cachix-paths.sh yagipass | nix run --inputs-from . nixpkgs#cachix -- push yagipass
+
+  check-i7920:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: ${{ github.ref == 'refs/heads/main' && 'Cachix' || '' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: nixbuild/nix-quick-install-action@v36
+        with:
+          nix_conf: ${{ env.NIX_CONF }}
+
+      - name: Build i7920
+        run: nix build .#nixosConfigurations.i7920.config.system.build.toplevel --no-link --show-trace
+
+      - name: Select paths for Cachix
+        shell: bash
+        run: bash .github/scripts/cachix-paths.sh yagipass .#nixosConfigurations.i7920.config.system.build.toplevel >"$RUNNER_TEMP/cachix-paths"
+
+      - name: Push to Cachix
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+        run: nix run --inputs-from . nixpkgs#cachix -- push yagipass <"$RUNNER_TEMP/cachix-paths"
