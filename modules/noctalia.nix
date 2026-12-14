@@ -21,6 +21,8 @@
 
         home.packages = [ pkgs.adw-gtk3 ];
 
+        systemd.user.services.noctalia.Unit.PartOf = [ "graphical-session.target" ];
+
         programs.noctalia = {
           enable = true;
           package = pkgs.noctalia;
