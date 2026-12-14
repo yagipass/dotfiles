@@ -197,7 +197,7 @@ The desktop is Niri with the Noctalia shell. Log in at the text greeter, then us
 | `Mod+Shift+E`                 | Open the session menu                  |
 | `Mod+Q`                       | Close the window                       |
 | `Mod+H/J/K/L` or `Mod+arrow`  | Focus another window                   |
-| `Mod+Ctrl` with the same keys | Move the window                        |
+| `Mod+Ctrl` with the same keys | Move the column, or the window in it   |
 | `Mod+1` to `Mod+9`            | Go to a workspace                      |
 | `Mod+Ctrl+1` to `Mod+Ctrl+9`  | Move the column to a workspace         |
 | `Mod+R`, `Mod+-`, `Mod+^`     | Cycle, narrow, or widen the column     |
