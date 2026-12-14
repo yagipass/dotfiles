@@ -17,6 +17,7 @@
           enable = true;
           systemd.enable = false;
           portalPackage = null;
+          # Without this, clicking a Ghostty notification does not focus its window.
           settings.debug.honor-xdg-activation-with-invalid-serial = { };
           extraConfig = builtins.readFile ./config.kdl;
         };
