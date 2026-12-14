@@ -110,7 +110,8 @@
     "pstack-claude": {
       "source": {
         "source": "github",
-        "repo": "michael-denyer/pstack-claude"
+        "repo": "michael-denyer/pstack-claude",
+        "ref": "6ebb13ae532cc41940b4b03a1034cb2bcf981fbb"
       }
     }
   },
