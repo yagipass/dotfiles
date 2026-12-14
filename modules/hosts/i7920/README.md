@@ -177,10 +177,82 @@ findmnt -R /mnt
    bluetoothctl show
    ```
 
-3. Choose Fcitx 5 in "System Settings → Keyboard → Virtual Keyboard" to type Japanese.
+3. In 1Password, turn on "Settings → General → Start at login". The SSH agent runs only while 1Password runs.
 4. In 1Password, enable "Settings → Developer → Integrate with 1Password CLI" and "Use the SSH agent", then run `just secrets` in the checkout.
 
 The hardware clock is kept in local time, as Windows expects. The keyboard backlight is turned off at boot and after resume.
+
+## Use the desktop
+
+The desktop is Niri with the Noctalia shell. Log in at the text greeter, then use these keys. `Mod` is the Windows key.
+
+| Key                           | Action                                 |
+| ----------------------------- | -------------------------------------- |
+| `Mod+Shift+/`                 | Show the key list                      |
+| `Mod+Space`                   | Open the launcher                      |
+| `Mod+T`                       | Open Ghostty                           |
+| `Mod+S`                       | Open the control center                |
+| `Mod+Shift+,`                 | Open the Noctalia settings             |
+| `Mod+Alt+L`                   | Lock the screen                        |
+| `Mod+Shift+E`                 | Open the session menu                  |
+| `Mod+Q`                       | Close the window                       |
+| `Mod+H/J/K/L` or `Mod+arrow`  | Focus another window                   |
+| `Mod+Ctrl` with the same keys | Move the column, or the window in it   |
+| `Mod+1` to `Mod+9`            | Go to a workspace                      |
+| `Mod+Ctrl+1` to `Mod+Ctrl+9`  | Move the column to a workspace         |
+| `Mod+R`, `Mod+-`, `Mod+^`     | Cycle, narrow, or widen the column     |
+| `Mod+F`, `Mod+Shift+F`        | Maximize the column, fill the screen   |
+| `Mod+O`                       | Open the overview                      |
+| `Print`                       | Take a screenshot                      |
+| `Ctrl+Alt+Delete`             | Leave Niri, even if Noctalia has ended |
+
+- The screen locks after 10 minutes without input and turns off after 11 minutes.
+- The laptop locks and suspends when you close the lid, press the power button, or choose "Suspend" in the session menu. With an external display connected, it stays on when you close the lid.
+- Niri renders on the Intel GPU. Run `nvidia-offload <command>` to use the NVIDIA GPU for one program.
+- Noctalia saves the changes from its settings window in `~/.local/state/noctalia/settings.toml`. They override this repository until you delete that file.
+
+## Check the desktop
+
+Check these on the machine after you move to Niri.
+
+| Do this                                                                                                                 | Expect this                                                       |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Type `@`, `:`, and `^` at the greeter                                                                                   | The symbols match the JIS keycaps                                 |
+| Run `journalctl --user -u niri -b \| grep 'render node'` and `ls -l /dev/dri/by-path/pci-0000:00:02.0-render`           | Both name the same `renderD` device                               |
+| Run `nix shell nixpkgs#mesa-demos -c nvidia-offload glxinfo -B`                                                         | The renderer is NVIDIA                                            |
+| Unplug the charger                                                                                                      | The bar shows the battery level and that it discharges            |
+| Connect to Wi-Fi and to a Bluetooth device from the control center                                                      | Both connect, and Wi-Fi reconnects after a restart                |
+| Press the volume, mute, and brightness keys                                                                             | The level changes and shows on the screen                         |
+| Run `noctalia msg notification-show test`                                                                               | A notification shows                                              |
+| Press `Mod+Alt+L`, then type the password                                                                               | The screen locks and unlocks                                      |
+| Leave the laptop idle for 11 minutes                                                                                    | The screen locks, then turns off                                  |
+| Close the lid, open it, and unlock. Do this twice, a minute apart                                                       | The screen is locked each time, and the keyboard backlight is off |
+| Press Zenkaku/Hankaku in Ghostty, Chrome, 1Password, and `nix shell nixpkgs#xterm -c xterm -fa 'Noto Sans Mono CJK JP'` | Japanese input works in each, including the X11 app               |
+| Unlock 1Password with the system password, then run `op vault list`, `ssh -T git@github.com`, and a signed commit       | Each one asks for approval and succeeds                           |
+| Open a file and share the screen in Chrome                                                                              | The file chooser and the screen picker open                       |
+| Connect an external display                                                                                             | It shows a workspace, and `Mod+Shift+arrow` moves the focus to it |
+
+## Roll back
+
+Move from Plasma to Niri with a restart. `switch` would stop the login manager under the running session. Pin the Plasma system first, because the weekly cleanup keeps only one generation.
+
+```sh
+sudo ln -sfn "$(readlink -f /run/current-system)" /nix/var/nix/gcroots/plasma
+nh os boot . -H i7920
+```
+
+If Niri does not start, choose the previous generation in the systemd-boot menu. To make Plasma the default again, run these commands from either system, then restart.
+
+```sh
+sudo nix-env -p /nix/var/nix/profiles/system --set "$(readlink -f /nix/var/nix/gcroots/plasma)"
+sudo /nix/var/nix/gcroots/plasma/bin/switch-to-configuration boot
+```
+
+When every check passes, remove the pin with `sudo rm /nix/var/nix/gcroots/plasma`.
+
+To keep Plasma, also revert the commits in this repository. Noctalia leaves files that Nix does not remove. Delete the `noctalia.css` import from `~/.config/gtk-3.0/gtk.css` and `~/.config/gtk-4.0/gtk.css`, then delete `~/.config/niri`, `~/.config/ghostty/themes/noctalia`, and `~/.local/state/noctalia`.
+
+Plasma kept the Wi-Fi passwords and the Chrome encryption key in KWallet, which Niri does not read. You may have to enter the Wi-Fi passwords and sign in to websites again.
 
 ## Go back to Windows only
 

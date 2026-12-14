@@ -50,9 +50,24 @@ in
       };
     };
 
-    homeManager.desktop.programs.ghostty = {
-      enable = true;
-      inherit settings;
-    };
+    homeManager.desktop =
+      { config, lib, ... }:
+      let
+        theme = lib.escapeShellArg "${config.xdg.configHome}/ghostty/themes/noctalia";
+      in
+      {
+        programs.ghostty = {
+          enable = true;
+          settings = settings // {
+            theme = "noctalia";
+          };
+        };
+
+        home.activation.ghosttyNoctaliaTheme =
+          lib.hm.dag.entryBetween [ "onFilesChange" ] [ "linkGeneration" ]
+            ''
+              [[ -e ${theme} ]] || run install -Dm644 /dev/null ${theme}
+            '';
+      };
   };
 }

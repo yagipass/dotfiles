@@ -628,6 +628,26 @@
         "type": "github"
       }
     },
+    "noctalia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797210107,
+        "narHash": "sha256-uu5kOpVL/OS31vIzvd5wbDvdzJjIDEBEzEYIvxVEez4=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "rev": "a7117a5f49069c0f539a000b96eadbd76d655309",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "type": "github"
+      }
+    },
     "omniwm": {
       "inputs": {
         "nixpkgs": [
@@ -663,6 +683,7 @@
         "nix-darwin": "nix-darwin",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_4",
+        "noctalia": "noctalia",
         "omniwm": "omniwm",
         "treefmt-nix": "treefmt-nix_3",
         "verbatime": "verbatime"

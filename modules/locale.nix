@@ -17,6 +17,7 @@
           fcitx5 = {
             waylandFrontend = true;
             addons = [ pkgs.fcitx5-mozc ];
+            settings.addons.classicui.globalSection.UseDarkTheme = "True";
             settings.inputMethod = {
               GroupOrder."0" = "Default";
               "Groups/0" = {
