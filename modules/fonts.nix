@@ -3,7 +3,11 @@
     { pkgs, ... }:
     {
       fonts = {
-        packages = [ pkgs.noto-fonts ];
+        packages = [
+          pkgs.noto-fonts
+          pkgs.noto-fonts-cjk-sans
+          pkgs.noto-fonts-cjk-serif
+        ];
         fontconfig.defaultFonts = {
           sansSerif = [
             "Noto Sans"
