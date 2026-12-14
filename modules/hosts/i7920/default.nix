@@ -27,6 +27,9 @@ in
       modules.nixos.i7920
       (
         { config, ... }:
+        let
+          inherit (config.boot.kernelPackages) nvidiaPackages;
+        in
         {
           inherit host;
           networking.hostName = "i7920";
@@ -80,7 +83,21 @@ in
             enableRedistributableFirmware = true;
             cpu.intel.updateMicrocode = true;
             nvidia = {
-              branch = "legacy_580";
+              # GTX 1060 (Pascal) is supported only up to the R580 branch.
+              # nixpkgs' legacy_580 is still 580.196.07, which is affected by
+              # CVE-2026-65152 (fixed in 580.196.11), so build that release here.
+              # nvidia-settings and nvidia-persistenced have no 580.196.11 tag,
+              # so they stay at 580.196.07.
+              # Go back to `branch = "legacy_580";` once nixpkgs ships 580.196.11.
+              package = nvidiaPackages.mkDriver {
+                version = "580.196.11";
+                sha256_64bit = "sha256-/8mehS0xzA0B0kajU3TI/xgDW0rbMo6tTNBu+HjaxX4=";
+                openSha256 = "sha256-A2N5vzN2ytANW/XN7JxdnGeGK3hl/TTJTwr7NdUPg+E=";
+                settingsVersion = "580.196.07";
+                settingsSha256 = "sha256-j7ENxh4VYIirMJSVVs2ei+NQULW5an8s4VQEwhVAqhc=";
+                persistencedVersion = "580.196.07";
+                persistencedSha256 = "sha256-s7nI5BlnUwwPVoDjdete6B2wjDcoVgDd0UK9aZBrk00=";
+              };
               open = false;
               prime = {
                 offload = {
@@ -92,6 +109,11 @@ in
               };
             };
           };
+
+          warnings = lib.optional (lib.versionAtLeast nvidiaPackages.legacy_580.version "580.196.11") ''
+            i7920: nixpkgs legacy_580 is now ${nvidiaPackages.legacy_580.version}.
+            Drop the mkDriver override and use branch = "legacy_580" again.
+          '';
 
           services.xserver = {
             videoDrivers = [ "nvidia" ];
