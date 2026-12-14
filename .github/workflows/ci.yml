@@ -96,6 +96,7 @@ jobs:
         run: nix build .#nixosConfigurations.i7920.config.system.build.toplevel --no-link --show-trace
 
       - name: Select paths for Cachix
+        if: github.ref == 'refs/heads/main'
         shell: bash
         run: bash .github/scripts/cachix-paths.sh yagipass .#nixosConfigurations.i7920.config.system.build.toplevel >"$RUNNER_TEMP/cachix-paths"
 
