@@ -207,7 +207,7 @@ The desktop is Niri with the Noctalia shell. Log in at the text greeter, then us
 | `Ctrl+Alt+Delete`             | Leave Niri, even if Noctalia has ended |
 
 - The screen locks after 10 minutes without input and turns off after 11 minutes.
-- The laptop locks and suspends when you close the lid, press the power button, or choose "Suspend" in the session menu.
+- The laptop locks and suspends when you close the lid, press the power button, or choose "Suspend" in the session menu. With an external display connected, it stays on when you close the lid.
 - Niri renders on the Intel GPU. Run `nvidia-offload <command>` to use the NVIDIA GPU for one program.
 - Noctalia saves the changes from its settings window in `~/.local/state/noctalia/settings.toml`. They override this repository until you delete that file.
 
@@ -226,7 +226,7 @@ Check these on the machine after you move to Niri.
 | Run `noctalia msg notification-show test`                                                                               | A notification shows                                              |
 | Press `Mod+Alt+L`, then type the password                                                                               | The screen locks and unlocks                                      |
 | Leave the laptop idle for 11 minutes                                                                                    | The screen locks, then turns off                                  |
-| Close the lid, then open it                                                                                             | The screen is locked and the keyboard backlight is off            |
+| Close the lid, open it, and unlock. Do this twice, a minute apart                                                       | The screen is locked each time, and the keyboard backlight is off |
 | Press Zenkaku/Hankaku in Ghostty, Chrome, 1Password, and `nix shell nixpkgs#xterm -c xterm -fa 'Noto Sans Mono CJK JP'` | Japanese input works in each, including the X11 app               |
 | Unlock 1Password with the system password, then run `op vault list`, `ssh -T git@github.com`, and a signed commit       | Each one asks for approval and succeeds                           |
 | Open a file and share the screen in Chrome                                                                              | The file chooser and the screen picker open                       |

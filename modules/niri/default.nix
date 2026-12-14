@@ -3,6 +3,11 @@
     nixos.desktop = {
       programs.niri.enable = true;
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
+      services.logind.settings.Login = {
+        HandleLidSwitch = "suspend";
+        HandleLidSwitchDocked = "ignore";
+        HandlePowerKey = "suspend";
+      };
     };
 
     homeManager.desktop = {

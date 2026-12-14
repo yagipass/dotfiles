@@ -45,6 +45,8 @@
               ];
             };
 
+            lockscreen.lock_before_suspend = true;
+
             idle.behavior = {
               lock = {
                 timeout = 600;
