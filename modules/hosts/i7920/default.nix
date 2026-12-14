@@ -106,6 +106,8 @@ in
 
           home-manager.users.${host.username} = {
             home.stateVersion = "26.11";
+            wayland.windowManager.niri.settings.debug.render-drm-device =
+              "/dev/dri/by-path/pci-0000:00:02.0-render";
             programs.zabrze.settings.abbrevs = lib.mkAfter [
               {
                 name = "nixos-rebuild switch";
