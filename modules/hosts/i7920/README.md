@@ -214,6 +214,7 @@ The desktop is Niri with the Noctalia shell. Log in at the text greeter, then us
 | `Print`                         | Take a screenshot                      |
 | `Ctrl+Alt+Delete`               | Leave Niri, even if Noctalia has ended |
 
+- CapsLock is another `Ctrl`, also at the greeter and on the text console. Both `Ctrl` keys stay.
 - Workspaces 1 to 9 always exist, as in OmniWM. Niri adds an empty workspace below them.
 - The screen locks after 10 minutes without input and turns off after 11 minutes.
 - The laptop locks and suspends when you close the lid, press the power button, or choose "Suspend" in the session menu. With an external display connected, it stays on when you close the lid.
@@ -308,6 +309,7 @@ Check these on the machine after you move to Niri.
 | Open a file and share the screen in Chrome                                                                              | The file chooser and the screen picker open                       |
 | Connect an external display                                                                                             | It shows a workspace, and `Mod+Alt+arrow` moves the focus to it   |
 | Press `Mod+Shift+2`, `Mod+^`, and `Mod+Shift+^`                                                                         | The window moves to workspace 2, then gets wider and taller       |
+| Press `CapsLock+C` during `sleep 10` in Ghostty, and `CapsLock+A` with Mozc on in Chrome                                | CapsLock works as `Ctrl`, with and without Mozc                   |
 
 ## Roll back
 
