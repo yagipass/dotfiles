@@ -60,6 +60,10 @@ in
           enable = true;
           settings = settings // {
             theme = "noctalia";
+            keybind = [
+              "super+c=copy_to_clipboard"
+              "super+v=paste_from_clipboard"
+            ];
           };
         };
 

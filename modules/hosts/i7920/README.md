@@ -190,8 +190,8 @@ The desktop is Niri with the Noctalia shell. Log in at the text greeter, then us
 | ------------------------------- | -------------------------------------- |
 | `Mod+Shift+/`                   | Show the key list                      |
 | `Mod+Space`                     | Open the launcher                      |
-| `Mod+Shift+T`                   | Open Ghostty                           |
-| `Mod+S`                         | Open the control center                |
+| `Mod+Shift+Return`              | Open Ghostty                           |
+| `Mod+Alt+S`                     | Open the control center                |
 | `Mod+Shift+,`                   | Open the Noctalia settings             |
 | `Mod+Alt+L`                     | Lock the screen                        |
 | `Mod+Shift+E`                   | Open the session menu                  |
@@ -207,14 +207,41 @@ The desktop is Niri with the Noctalia shell. Log in at the text greeter, then us
 | `Mod+Alt+Shift+arrow`           | Move the column to another monitor     |
 | `Mod+.`, `Mod+,`                | Cycle the column width                 |
 | `Mod+-`, `Mod+^`                | Narrow or widen the column             |
-| `Mod+T`                         | Show the column as tabs                |
+| `Mod+Ctrl+T`                    | Show the column as tabs                |
 | `Mod+Shift+F`                   | Maximize the column                    |
 | `Mod+Return`                    | Show the window in full screen         |
 | `Mod+Shift+O`                   | Open the overview                      |
 | `Print`                         | Take a screenshot                      |
+| `Mod+Alt+Escape`                | Stop the app keys until the next login |
 | `Ctrl+Alt+Delete`               | Leave Niri, even if Noctalia has ended |
 
+In every app except Ghostty, xremap turns these keys into the `Ctrl` keys that Linux apps use, so they work like Command on the Mac.
+
+| Key                          | Sends                          | Action                              |
+| ---------------------------- | ------------------------------ | ----------------------------------- |
+| `Mod+C`                      | `Ctrl+C`                       | Copy                                |
+| `Mod+V`                      | `Ctrl+V`                       | Paste                               |
+| `Mod+X`                      | `Ctrl+X`                       | Cut                                 |
+| `Mod+A`                      | `Ctrl+A`                       | Select all                          |
+| `Mod+Z`                      | `Ctrl+Z`                       | Undo                                |
+| `Mod+Shift+Z`                | `Ctrl+Shift+Z`                 | Redo                                |
+| `Mod+S`                      | `Ctrl+S`                       | Save                                |
+| `Mod+F`                      | `Ctrl+F`                       | Find                                |
+| `Mod+T`                      | `Ctrl+T`                       | New tab                             |
+| `Mod+Shift+T`                | `Ctrl+Shift+T`                 | Reopen the closed tab               |
+| `Mod+W`                      | `Ctrl+W`                       | Close the tab                       |
+| `Mod+Shift+[`, `Mod+Shift+]` | `Ctrl+PageUp`, `Ctrl+PageDown` | Previous and next tab               |
+| `Mod+N`                      | `Ctrl+N`                       | New window                          |
+| `Mod+L`                      | `Ctrl+L`                       | Go to the address bar               |
+| `Mod+R`                      | `Ctrl+R`                       | Reload                              |
+| `Mod+P`                      | `Ctrl+P`                       | Open a file in Zed, print in Chrome |
+| `Mod+Shift+P`                | `Ctrl+Shift+P`                 | Open the Zed command palette        |
+
+- Ghostty copies and pastes with `Mod+C` and `Mod+V` itself, and keeps `Ctrl+C`, `Ctrl+D`, and `Ctrl+Z` for the terminal.
+- Where an app key and an OmniWM window key are the same, the window key wins. These are `Mod+1` to `Mod+9`, the arrows, `Mod+-`, `Mod+^`, `Mod+,`, `Mod+.`, `Mod+Return`, and `Mod+Shift+F`. In apps, use `Ctrl` for them, such as `Ctrl+1` for the first tab. `Mod+T` is the one exception. It opens a tab, and `Mod+Ctrl+T` shows the column as tabs.
 - CapsLock is another `Ctrl`, also at the greeter and on the text console. Both `Ctrl` keys stay.
+- xremap starts and stops with Niri. A udev rule gives the user of the active local session access to keyboards and `/dev/uinput`, so your user is in neither the `input` nor the `uinput` group.
+- `Mod+Alt+Escape` stops the app keys, and `systemctl --user start xremap` starts them again. If the keyboard stops responding, log out from the session menu with the touchpad, which stops xremap. To remove the app keys for good, delete `modules/xremap`.
 - Workspaces 1 to 9 always exist, as in OmniWM. Niri adds an empty workspace below them.
 - The screen locks after 10 minutes without input and turns off after 11 minutes.
 - The laptop locks and suspends when you close the lid, press the power button, or choose "Suspend" in the session menu. With an external display connected, it stays on when you close the lid.
@@ -309,7 +336,16 @@ Check these on the machine after you move to Niri.
 | Open a file and share the screen in Chrome                                                                              | The file chooser and the screen picker open                       |
 | Connect an external display                                                                                             | It shows a workspace, and `Mod+Alt+arrow` moves the focus to it   |
 | Press `Mod+Shift+2`, `Mod+^`, and `Mod+Shift+^`                                                                         | The window moves to workspace 2, then gets wider and taller       |
+| Run `systemctl --user status xremap`                                                                                    | It is active and names the keyboards it remaps                    |
+| Run `id` and `getfacl /dev/uinput`                                                                                      | `id` lists no `input` or `uinput`, and the ACL gives you `rw`     |
+| Run `niri msg windows` with Ghostty open                                                                                | Ghostty's App ID is `com.mitchellh.ghostty`                       |
+| In Chrome, Zed, and 1Password, press `Mod+C`, `Mod+V`, `Mod+X`, `Mod+A`, `Mod+Z`, `Mod+Shift+Z`, `Mod+S`, and `Mod+F`   | Each works like Command on the Mac                                |
+| In Chrome and Zed, press `Mod+T`, `Mod+Shift+[`, `Mod+Shift+]`, `Mod+W`, and `Mod+Shift+T`                              | Tabs open, switch, close, and reopen                              |
+| In Ghostty, copy text with `Mod+C` and paste it with `Mod+V`                                                            | The text is pasted                                                |
+| In Ghostty, run `sleep 10` and press `Ctrl+Z`. Run `fg`, press `Ctrl+C`, then press `Ctrl+D`                            | `sleep` stops, resumes, and ends, and `Ctrl+D` ends the shell     |
 | Press `CapsLock+C` during `sleep 10` in Ghostty, and `CapsLock+A` with Mozc on in Chrome                                | CapsLock works as `Ctrl`, with and without Mozc                   |
+| Suspend and resume, and replug a USB keyboard. Then press `Mod+C` and `Mod+V` in Chrome                                 | The app keys still work                                           |
+| Press `Mod+Alt+Escape`, then `Mod+C` in Chrome. Then run `systemctl --user start xremap`                                | `Mod+C` stops copying until xremap starts again                   |
 
 ## Roll back
 

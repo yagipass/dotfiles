@@ -1,0 +1,24 @@
+keymap:
+  - name: macOS-like app keys
+    application:
+      not: [com.mitchellh.ghostty]
+    exact_match: true
+    remap:
+      Super-a: C-a
+      Super-c: C-c
+      Super-f: C-f
+      Super-l: C-l
+      Super-n: C-n
+      Super-p: C-p
+      Super-Shift-p: C-Shift-p
+      Super-r: C-r
+      Super-s: C-s
+      Super-t: C-t
+      Super-Shift-t: C-Shift-t
+      Super-v: C-v
+      Super-w: C-w
+      Super-x: C-x
+      Super-z: C-z
+      Super-Shift-z: C-Shift-z
+      Super-Shift-RightBrace: C-PageUp
+      Super-Shift-Backslash: C-PageDown

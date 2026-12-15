@@ -51,9 +51,9 @@ window-rule {
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
-    Mod+Shift+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
+    Mod+Shift+Return hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+Space hotkey-overlay-title="Open the Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
-    Mod+S hotkey-overlay-title="Open the Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+Alt+S hotkey-overlay-title="Open the Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+Shift+Comma hotkey-overlay-title="Open Noctalia Settings" { spawn-sh "noctalia msg settings-toggle"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn-sh "noctalia msg session lock"; }
     Mod+Shift+E hotkey-overlay-title="Open the Session Menu" { spawn-sh "noctalia msg panel-toggle session"; }
@@ -163,7 +163,7 @@ binds {
     Mod+Ctrl+9 { focus-column 9; }
 
     Mod+Return { fullscreen-window; }
-    Mod+T { toggle-column-tabbed-display; }
+    Mod+Ctrl+T { toggle-column-tabbed-display; }
 
     Mod+Period { switch-preset-column-width; }
     Mod+Comma  { switch-preset-column-width-back; }
@@ -175,7 +175,7 @@ binds {
 
     Mod+Ctrl+F { expand-column-to-available-width; }
 
-    Mod+C { center-column; }
+    Mod+Shift+C { center-column; }
 
     Mod+Ctrl+C { center-visible-columns; }
 
@@ -185,7 +185,7 @@ binds {
     Mod+Shift+Minus { set-window-height "-5%"; }
     Mod+Shift+AsciiCircum { set-window-height "+5%"; }
 
-    Mod+V       { toggle-window-floating; }
+    Mod+Ctrl+V  { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
 
     Print { screenshot; }
@@ -193,10 +193,11 @@ binds {
     Alt+Print { screenshot-window; }
 
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Alt+Escape allow-inhibiting=false hotkey-overlay-title="Stop xremap until the next login" { spawn "systemctl" "--user" "stop" "xremap.service"; }
 
     Ctrl+Alt+Delete { quit; }
 
-    Mod+Shift+P { power-off-monitors; }
+    Mod+Alt+P { power-off-monitors; }
 }
 
 include optional=true "~/.config/niri/noctalia.kdl"
