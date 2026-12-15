@@ -184,28 +184,34 @@ The hardware clock is kept in local time, as Windows expects. The keyboard backl
 
 ## Use the desktop
 
-The desktop is Niri with the Noctalia shell. Log in at the text greeter, then use these keys. `Mod` is the Windows key.
+The desktop is Niri with the Noctalia shell. Log in at the text greeter, then use these keys. `Mod` is the Windows key. The keys follow OmniWM on the Mac, with Option as `Mod`.
 
-| Key                           | Action                                 |
-| ----------------------------- | -------------------------------------- |
-| `Mod+Shift+/`                 | Show the key list                      |
-| `Mod+Space`                   | Open the launcher                      |
-| `Mod+T`                       | Open Ghostty                           |
-| `Mod+S`                       | Open the control center                |
-| `Mod+Shift+,`                 | Open the Noctalia settings             |
-| `Mod+Alt+L`                   | Lock the screen                        |
-| `Mod+Shift+E`                 | Open the session menu                  |
-| `Mod+Q`                       | Close the window                       |
-| `Mod+H/J/K/L` or `Mod+arrow`  | Focus another window                   |
-| `Mod+Ctrl` with the same keys | Move the column, or the window in it   |
-| `Mod+1` to `Mod+9`            | Go to a workspace                      |
-| `Mod+Ctrl+1` to `Mod+Ctrl+9`  | Move the column to a workspace         |
-| `Mod+R`, `Mod+-`, `Mod+^`     | Cycle, narrow, or widen the column     |
-| `Mod+F`, `Mod+Shift+F`        | Maximize the column, fill the screen   |
-| `Mod+O`                       | Open the overview                      |
-| `Print`                       | Take a screenshot                      |
-| `Ctrl+Alt+Delete`             | Leave Niri, even if Noctalia has ended |
+| Key                                      | Action                                      |
+| ---------------------------------------- | ------------------------------------------- |
+| `Mod+Shift+/`                            | Show the key list                           |
+| `Mod+Space`                              | Open the launcher                           |
+| `Mod+Shift+T`                            | Open Ghostty                                |
+| `Mod+S`                                  | Open the control center                     |
+| `Mod+Shift+,`                            | Open the Noctalia settings                  |
+| `Mod+Alt+L`                              | Lock the screen                             |
+| `Mod+Shift+E`                            | Open the session menu                       |
+| `Mod+Q`                                  | Close the window                            |
+| `Mod+arrow`                              | Focus another window                        |
+| `Mod+Shift+arrow`                        | Move the window                             |
+| `Mod+Ctrl+Shift+Left/Right`              | Move the column                             |
+| `Mod+1` to `Mod+9`, `Mod+Shift+1` to `9` | Go to a workspace, or move the window there |
+| `Mod+Ctrl+Tab`                           | Go to the previous workspace                |
+| `Mod+Tab`                                | Go to the previous window                   |
+| `Mod+Alt+arrow`, `Ctrl+Alt+Tab`          | Focus another monitor                       |
+| `Mod+.`, `Mod+,`                         | Cycle the column width                      |
+| `Mod+-`, `Mod+^`                         | Narrow or widen the column                  |
+| `Mod+T`                                  | Show the column as tabs                     |
+| `Mod+Shift+F`, `Mod+Return`              | Maximize the column, fill the screen        |
+| `Mod+Shift+O`                            | Open the overview                           |
+| `Print`                                  | Take a screenshot                           |
+| `Ctrl+Alt+Delete`                        | Leave Niri, even if Noctalia has ended      |
 
+- Workspaces 1 to 9 always exist, as in OmniWM. Niri adds an empty workspace below them.
 - The screen locks after 10 minutes without input and turns off after 11 minutes.
 - The laptop locks and suspends when you close the lid, press the power button, or choose "Suspend" in the session menu. With an external display connected, it stays on when you close the lid.
 - Niri renders on the Intel GPU. Run `nvidia-offload <command>` to use the NVIDIA GPU for one program.
@@ -297,7 +303,8 @@ Check these on the machine after you move to Niri.
 | Press Zenkaku/Hankaku in Ghostty, Chrome, 1Password, and `nix shell nixpkgs#xterm -c xterm -fa 'Noto Sans Mono CJK JP'` | Japanese input works in each, including the X11 app               |
 | Unlock 1Password with the system password, then run `op vault list`, `ssh -T git@github.com`, and a signed commit       | Each one asks for approval and succeeds                           |
 | Open a file and share the screen in Chrome                                                                              | The file chooser and the screen picker open                       |
-| Connect an external display                                                                                             | It shows a workspace, and `Mod+Shift+arrow` moves the focus to it |
+| Connect an external display                                                                                             | It shows a workspace, and `Mod+Alt+arrow` moves the focus to it   |
+| Press `Mod+Shift+2`, `Mod+^`, and `Mod+Shift+^`                                                                         | The window moves to workspace 2, then gets wider and taller       |
 
 ## Roll back
 
