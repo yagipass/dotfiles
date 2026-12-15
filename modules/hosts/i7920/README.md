@@ -241,7 +241,7 @@ In every app except Ghostty, xremap turns these keys into the `Ctrl` keys that L
 - Where an app key and an OmniWM window key are the same, the window key wins. These are `Mod+1` to `Mod+9`, the arrows, `Mod+-`, `Mod+^`, `Mod+,`, `Mod+.`, `Mod+Return`, and `Mod+Shift+F`. In apps, use `Ctrl` for them, such as `Ctrl+1` for the first tab. `Mod+T` is the one exception. It opens a tab, and `Mod+Ctrl+T` shows the column as tabs.
 - CapsLock is another `Ctrl`, also at the greeter and on the text console. Both `Ctrl` keys stay. While xremap runs, it turns CapsLock into the left `Ctrl` before it matches keys, so `Mod+CapsLock+C` works like `Mod+Ctrl+C`. XKB changes CapsLock only when xremap does not run, so no key press is changed twice.
 - xremap asks Niri which window has the focus. When no window has it, as in the launcher and on the lock screen, or when Niri does not answer, `Mod` keys pass unchanged. Use `Ctrl` there.
-- xremap starts and stops with Niri. A udev rule gives the user of the active local session access to keyboards and `/dev/uinput`, so your user is in neither the `input` nor the `uinput` group.
+- xremap starts with Niri and stops when Niri ends, also at a logout. A udev rule lets only the user of the active local session open keyboards and `/dev/uinput`, so your user is in neither the `input` nor the `uinput` group. On a text console, xremap still reads the keyboard it opened and passes the keys on, so log out of Niri before someone else logs in there.
 - `Mod+Alt+Escape` stops the app keys, and `systemctl --user start xremap` starts them again. If the keyboard stops responding, log out from the session menu with the touchpad, which stops xremap. To remove the app keys for good, delete `modules/xremap`.
 - Workspaces 1 to 9 always exist, as in OmniWM. Niri adds an empty workspace below them.
 - The screen locks after 10 minutes without input and turns off after 11 minutes.
@@ -352,6 +352,8 @@ Check these on the machine after you move to Niri.
 | In Ghostty, run `systemctl --user set-environment NIRI_SOCKET=/none` and `systemctl --user restart xremap`              | xremap runs, but Niri does not answer it                          |
 | Press `Mod+C` in Chrome, and `Mod+C` during `sleep 10` in Ghostty                                                       | Chrome copies nothing, and `sleep` keeps running                  |
 | In Ghostty, run `systemctl --user import-environment NIRI_SOCKET` and `systemctl --user restart xremap`                 | `Mod+C` copies in Chrome again                                    |
+| In Niri, press `Ctrl+Alt+F2` and type at the login prompt. Then press `Ctrl+Alt+F1`, and `Mod+C` in Chrome              | Typing works on both, and the app keys still work in Niri         |
+| Log out, press `Ctrl+Alt+F2`, log in, and run `pgrep -a xremap`. Then log out there                                     | It prints nothing, because xremap stopped with Niri               |
 
 ## Roll back
 

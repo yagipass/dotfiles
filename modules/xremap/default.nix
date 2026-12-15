@@ -34,7 +34,7 @@
         systemd.user.services.xremap = {
           Unit = {
             Description = "Map the Mod app keys to Ctrl";
-            PartOf = [ config.wayland.systemd.target ];
+            BindsTo = [ config.wayland.systemd.target ];
             After = [ config.wayland.systemd.target ];
           };
           Service = {
