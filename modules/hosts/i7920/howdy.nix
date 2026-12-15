@@ -15,6 +15,15 @@
         };
       };
 
+      users.groups.howdy = { };
+      users.users.${config.host.username}.extraGroups = [ "howdy" ];
+
+      systemd.tmpfiles.settings.howdy."/var/lib/howdy/models".d = {
+        user = "root";
+        group = "howdy";
+        mode = "0710";
+      };
+
       home-manager.users.${config.host.username}.programs.noctalia.settings.lockscreen.allow_empty_password =
         true;
     };

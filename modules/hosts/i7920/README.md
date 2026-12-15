@@ -215,6 +215,8 @@ The desktop is Niri with the Noctalia shell. Log in at the text greeter, then us
 
 Howdy reads the infrared camera at `/dev/video2`. The greeter and the lock screen try your face first and fall back to the password. `sudo` and polkit ask only for the password.
 
+Howdy does not guarantee the spoofing resistance of Windows Hello. Its authors warn that a person who looks like you, or a well-printed photo of you, may be enough to pass. Treat face login as a convenience, and keep a strong password.
+
 1. Register your face. To add another model, run the command again in different light.
 
    ```sh
@@ -229,7 +231,7 @@ Howdy reads the infrared camera at `/dev/video2`. The greeter and the lock scree
 
 At the greeter, enter your user name and look at the camera. At the lock screen, press Enter with the field empty. A login by face leaves the GNOME keyring locked, because the keyring unlocks only with the login password.
 
-Howdy keeps the face models in `/var/lib/howdy/models`, outside this repository. `sudo howdy list` shows them, and `sudo howdy clear` deletes them.
+Howdy keeps the face models in `/var/lib/howdy/models`, outside this repository. Only root can change them. Only root and members of the `howdy` group can read them, and your user is the only member. `sudo howdy list` shows them, and `sudo howdy clear` deletes them.
 
 ## Check the desktop
 
@@ -245,10 +247,12 @@ Check these on the machine after you move to Niri.
 | Press the volume, mute, and brightness keys                                                                             | The level changes and shows on the screen                         |
 | Run `noctalia msg notification-show test`                                                                               | A notification shows                                              |
 | Press `Mod+Alt+L`, then type the password                                                                               | The screen locks and unlocks                                      |
+| Before you register a face, log in at the greeter and unlock the lock screen with the password                          | Both accept the password                                          |
 | Log in at the greeter while you face the camera                                                                         | The session starts without the password                           |
 | Press `Mod+Alt+L`, then press Enter with the field empty while you face the camera                                      | The screen unlocks                                                |
-| Cover the camera, press `Mod+Alt+L`, then type the password                                                             | The screen unlocks after the face scan gives up                   |
-| Run `sudo true`                                                                                                         | It asks for the password and does not scan the face               |
+| Look away from the camera, press `Mod+Alt+L`, then type the password                                                    | The screen unlocks after the face scan gives up                   |
+| Run `sudo modprobe -r uvcvideo`, press `Mod+Alt+L`, and type the password. Then run `sudo modprobe uvcvideo`            | The screen unlocks with the password                              |
+| Run `sudo -k true`                                                                                                      | It asks for the password, and the infrared light stays off        |
 | Leave the laptop idle for 11 minutes                                                                                    | The screen locks, then turns off                                  |
 | Close the lid, open it, and unlock. Do this twice, a minute apart                                                       | The screen is locked each time, and the keyboard backlight is off |
 | Press Zenkaku/Hankaku in Ghostty, Chrome, 1Password, and `nix shell nixpkgs#xterm -c xterm -fa 'Noto Sans Mono CJK JP'` | Japanese input works in each, including the X11 app               |
