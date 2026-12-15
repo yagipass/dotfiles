@@ -4,7 +4,7 @@
     {
       services.howdy = {
         enable = true;
-        settings.video.device_path = "/dev/video2";
+        settings.video.device_path = "/dev/v4l/by-path/pci-0000:00:14.0-usb-0:13:1.2-video-index0";
       };
 
       security.pam = {

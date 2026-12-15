@@ -213,7 +213,7 @@ The desktop is Niri with the Noctalia shell. Log in at the text greeter, then us
 
 ## Register your face
 
-Howdy reads the infrared camera at `/dev/video2`. The greeter and the lock screen try your face first and fall back to the password. `sudo` and polkit ask only for the password.
+Howdy reads the infrared camera at `/dev/v4l/by-path/pci-0000:00:14.0-usb-0:13:1.2-video-index0`. This path names the USB port and interface, so it stays the same when the `/dev/video*` numbers change. The greeter and the lock screen try your face first and fall back to the password. `sudo` and polkit ask only for the password.
 
 Howdy does not guarantee the spoofing resistance of Windows Hello. Its authors warn that a person who looks like you, or a well-printed photo of you, may be enough to pass. Treat face login as a convenience, and keep a strong password.
 
