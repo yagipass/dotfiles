@@ -186,30 +186,33 @@ The hardware clock is kept in local time, as Windows expects. The keyboard backl
 
 The desktop is Niri with the Noctalia shell. Log in at the text greeter, then use these keys. `Mod` is the Windows key. The keys follow OmniWM on the Mac, with Option as `Mod`.
 
-| Key                                      | Action                                      |
-| ---------------------------------------- | ------------------------------------------- |
-| `Mod+Shift+/`                            | Show the key list                           |
-| `Mod+Space`                              | Open the launcher                           |
-| `Mod+Shift+T`                            | Open Ghostty                                |
-| `Mod+S`                                  | Open the control center                     |
-| `Mod+Shift+,`                            | Open the Noctalia settings                  |
-| `Mod+Alt+L`                              | Lock the screen                             |
-| `Mod+Shift+E`                            | Open the session menu                       |
-| `Mod+Q`                                  | Close the window                            |
-| `Mod+arrow`                              | Focus another window                        |
-| `Mod+Shift+arrow`                        | Move the window                             |
-| `Mod+Ctrl+Shift+Left/Right`              | Move the column                             |
-| `Mod+1` to `Mod+9`, `Mod+Shift+1` to `9` | Go to a workspace, or move the window there |
-| `Mod+Ctrl+Tab`                           | Go to the previous workspace                |
-| `Mod+Tab`                                | Go to the previous window                   |
-| `Mod+Alt+arrow`, `Ctrl+Alt+Tab`          | Focus another monitor                       |
-| `Mod+.`, `Mod+,`                         | Cycle the column width                      |
-| `Mod+-`, `Mod+^`                         | Narrow or widen the column                  |
-| `Mod+T`                                  | Show the column as tabs                     |
-| `Mod+Shift+F`, `Mod+Return`              | Maximize the column, fill the screen        |
-| `Mod+Shift+O`                            | Open the overview                           |
-| `Print`                                  | Take a screenshot                           |
-| `Ctrl+Alt+Delete`                        | Leave Niri, even if Noctalia has ended      |
+| Key                             | Action                                 |
+| ------------------------------- | -------------------------------------- |
+| `Mod+Shift+/`                   | Show the key list                      |
+| `Mod+Space`                     | Open the launcher                      |
+| `Mod+Shift+T`                   | Open Ghostty                           |
+| `Mod+S`                         | Open the control center                |
+| `Mod+Shift+,`                   | Open the Noctalia settings             |
+| `Mod+Alt+L`                     | Lock the screen                        |
+| `Mod+Shift+E`                   | Open the session menu                  |
+| `Mod+Q`                         | Close the window                       |
+| `Mod+arrow`                     | Focus another window                   |
+| `Mod+Shift+arrow`               | Move the window                        |
+| `Mod+Ctrl+Shift+Left/Right`     | Move the column                        |
+| `Mod+1` to `Mod+9`              | Go to a workspace                      |
+| `Mod+Shift+1` to `Mod+Shift+9`  | Move the window to a workspace         |
+| `Mod+Ctrl+Tab`                  | Go to the previous workspace           |
+| `Mod+Tab`                       | Go to the previous window              |
+| `Mod+Alt+arrow`, `Ctrl+Alt+Tab` | Focus another monitor                  |
+| `Mod+Alt+Shift+arrow`           | Move the column to another monitor     |
+| `Mod+.`, `Mod+,`                | Cycle the column width                 |
+| `Mod+-`, `Mod+^`                | Narrow or widen the column             |
+| `Mod+T`                         | Show the column as tabs                |
+| `Mod+Shift+F`                   | Maximize the column                    |
+| `Mod+Return`                    | Show the window in full screen         |
+| `Mod+Shift+O`                   | Open the overview                      |
+| `Print`                         | Take a screenshot                      |
+| `Ctrl+Alt+Delete`               | Leave Niri, even if Noctalia has ended |
 
 - Workspaces 1 to 9 always exist, as in OmniWM. Niri adds an empty workspace below them.
 - The screen locks after 10 minutes without input and turns off after 11 minutes.
