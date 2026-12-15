@@ -242,9 +242,9 @@ Noctalia hooks run the `power-mode` script at login and when the battery state c
 | AC           | `balanced`    | `1920x1080@144.000` |
 | Battery      | `power-saver` | `1920x1080@60.004`  |
 
-The script reads UPower `OnBattery` and applies the row only when the power source changed. A profile you choose in the control center stays until the next plug or unplug. power-profiles-daemon keeps the profile across suspend. If you plug or unplug the charger during suspend, the change applies after resume.
+The script reads UPower `OnBattery` and applies the matching row at login. After that, it applies a row only when the power source changes. A profile that you choose in the control center stays until you plug in or unplug the charger. The profile and the mode stay the same across suspend. If you plug in or unplug the charger during suspend, the script applies the new row after resume.
 
-A survey of the machine gave these values:
+The on-machine survey measured these power draws:
 
 | Setting                  | Power draw |
 | ------------------------ | ---------- |
@@ -252,15 +252,15 @@ A survey of the machine gave these values:
 | `power-saver` and 144 Hz | 15.24 W    |
 | `power-saver` and 60 Hz  | 12.89 W    |
 
-The battery health is 14.6%. The CPU temperature is 44 °C and the SSD temperature is 44.9 °C.
+The survey also found 14.6% battery health, a CPU temperature of 44 °C, and an SSD temperature of 44.9 °C.
 
-These stay unchanged:
+These settings stay unchanged:
 
-- NVIDIA runtime D3 stays off, because the GTX 1060 is Pascal. `hardware.nvidia.powerManagement.finegrained` is off.
+- `hardware.nvidia.powerManagement.finegrained` stays off. The GTX 1060 is a Pascal GPU, so this configuration does not force NVIDIA runtime D3 on it.
 - Fan control is unchanged.
 - Periodic TRIM already runs through the NixOS `fstrim.timer`.
 
-To measure again, run this command on battery and read `energy-rate` and `capacity`.
+To measure again, unplug the charger and run this command. `energy-rate` is the power draw, and `capacity` is the battery health.
 
 ```sh
 upower -i "$(upower -e | grep BAT)"
@@ -270,33 +270,34 @@ upower -i "$(upower -e | grep BAT)"
 
 Check these on the machine after you move to Niri.
 
-| Do this                                                                                                                 | Expect this                                                                                                                                                            |
-| ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Type `@`, `:`, and `^` at the greeter                                                                                   | The symbols match the JIS keycaps                                                                                                                                      |
-| Run `journalctl --user -u niri -b \| grep 'render node'` and `ls -l /dev/dri/by-path/pci-0000:00:02.0-render`           | Both name the same `renderD` device                                                                                                                                    |
-| Run `nix shell nixpkgs#mesa-demos -c nvidia-offload glxinfo -B`                                                         | The renderer is NVIDIA                                                                                                                                                 |
-| Unplug the charger                                                                                                      | `powerprofilesctl get` prints `power-saver`, `niri msg outputs` shows `Current mode: 1920x1080 @ 60.004 Hz` for `eDP-1`, and the bar shows that the battery discharges |
-| Plug in the charger                                                                                                     | `powerprofilesctl get` prints `balanced`, and `niri msg outputs` shows `144.000 Hz` for `eDP-1`                                                                        |
-| On battery, log out and log in                                                                                          | The profile is `power-saver` and the mode is 60.004 Hz                                                                                                                 |
-| On AC, suspend, unplug the charger, then resume and unlock                                                              | The profile is `power-saver` and the mode is 60.004 Hz                                                                                                                 |
-| On AC, choose performance in the control center and wait until the battery is fully charged                             | The profile stays `performance` until you unplug the charger                                                                                                           |
-| Run `systemctl status fstrim.timer`                                                                                     | The timer is active                                                                                                                                                    |
-| Connect to Wi-Fi and to a Bluetooth device from the control center                                                      | Both connect, and Wi-Fi reconnects after a restart                                                                                                                     |
-| Press the volume, mute, and brightness keys                                                                             | The level changes and shows on the screen                                                                                                                              |
-| Run `noctalia msg notification-show test`                                                                               | A notification shows                                                                                                                                                   |
-| Press `Mod+Alt+L`, then type the password                                                                               | The screen locks and unlocks                                                                                                                                           |
-| Before you register a face, log in at the greeter and unlock the lock screen with the password                          | Both accept the password                                                                                                                                               |
-| Log in at the greeter while you face the camera                                                                         | The session starts without the password                                                                                                                                |
-| Press `Mod+Alt+L`, then press Enter with the field empty while you face the camera                                      | The screen unlocks                                                                                                                                                     |
-| Look away from the camera, press `Mod+Alt+L`, then type the password                                                    | The screen unlocks after the face scan gives up                                                                                                                        |
-| Run `sudo modprobe -r uvcvideo`, press `Mod+Alt+L`, and type the password. Then run `sudo modprobe uvcvideo`            | The screen unlocks with the password                                                                                                                                   |
-| Run `sudo -k true`                                                                                                      | It asks for the password, and the infrared light stays off                                                                                                             |
-| Leave the laptop idle for 11 minutes                                                                                    | The screen locks, then turns off                                                                                                                                       |
-| Close the lid, open it, and unlock. Do this twice, a minute apart                                                       | The screen is locked each time, and the keyboard backlight is off                                                                                                      |
-| Press Zenkaku/Hankaku in Ghostty, Chrome, 1Password, and `nix shell nixpkgs#xterm -c xterm -fa 'Noto Sans Mono CJK JP'` | Japanese input works in each, including the X11 app                                                                                                                    |
-| Unlock 1Password with the system password, then run `op vault list`, `ssh -T git@github.com`, and a signed commit       | Each one asks for approval and succeeds                                                                                                                                |
-| Open a file and share the screen in Chrome                                                                              | The file chooser and the screen picker open                                                                                                                            |
-| Connect an external display                                                                                             | It shows a workspace, and `Mod+Shift+arrow` moves the focus to it                                                                                                      |
+| Do this                                                                                                                 | Expect this                                                       |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Type `@`, `:`, and `^` at the greeter                                                                                   | The symbols match the JIS keycaps                                 |
+| Run `journalctl --user -u niri -b \| grep 'render node'` and `ls -l /dev/dri/by-path/pci-0000:00:02.0-render`           | Both name the same `renderD` device                               |
+| Run `nix shell nixpkgs#mesa-demos -c nvidia-offload glxinfo -B`                                                         | The renderer is NVIDIA                                            |
+| Unplug the charger                                                                                                      | The bar shows the battery level and that it discharges            |
+| Unplug the charger, then run `powerprofilesctl get` and `niri msg outputs`                                              | `power-saver`, and `eDP-1` shows `1920x1080 @ 60.004 Hz`          |
+| Plug in the charger, then run the same two commands                                                                     | `balanced`, and `eDP-1` shows `1920x1080 @ 144.000 Hz`            |
+| On battery, log out and log in. Then run the same two commands                                                          | `power-saver`, and `eDP-1` shows `1920x1080 @ 60.004 Hz`          |
+| On AC, suspend, unplug the charger, resume, and unlock. Then run the same two commands                                  | `power-saver`, and `eDP-1` shows `1920x1080 @ 60.004 Hz`          |
+| On AC, choose `performance` in the control center. Wait until the battery is fully charged                              | `powerprofilesctl get` still prints `performance`                 |
+| Run `systemctl status fstrim.timer`                                                                                     | The timer is active                                               |
+| Connect to Wi-Fi and to a Bluetooth device from the control center                                                      | Both connect, and Wi-Fi reconnects after a restart                |
+| Press the volume, mute, and brightness keys                                                                             | The level changes and shows on the screen                         |
+| Run `noctalia msg notification-show test`                                                                               | A notification shows                                              |
+| Press `Mod+Alt+L`, then type the password                                                                               | The screen locks and unlocks                                      |
+| Before you register a face, log in at the greeter and unlock the lock screen with the password                          | Both accept the password                                          |
+| Log in at the greeter while you face the camera                                                                         | The session starts without the password                           |
+| Press `Mod+Alt+L`, then press Enter with the field empty while you face the camera                                      | The screen unlocks                                                |
+| Look away from the camera, press `Mod+Alt+L`, then type the password                                                    | The screen unlocks after the face scan gives up                   |
+| Run `sudo modprobe -r uvcvideo`, press `Mod+Alt+L`, and type the password. Then run `sudo modprobe uvcvideo`            | The screen unlocks with the password                              |
+| Run `sudo -k true`                                                                                                      | It asks for the password, and the infrared light stays off        |
+| Leave the laptop idle for 11 minutes                                                                                    | The screen locks, then turns off                                  |
+| Close the lid, open it, and unlock. Do this twice, a minute apart                                                       | The screen is locked each time, and the keyboard backlight is off |
+| Press Zenkaku/Hankaku in Ghostty, Chrome, 1Password, and `nix shell nixpkgs#xterm -c xterm -fa 'Noto Sans Mono CJK JP'` | Japanese input works in each, including the X11 app               |
+| Unlock 1Password with the system password, then run `op vault list`, `ssh -T git@github.com`, and a signed commit       | Each one asks for approval and succeeds                           |
+| Open a file and share the screen in Chrome                                                                              | The file chooser and the screen picker open                       |
+| Connect an external display                                                                                             | It shows a workspace, and `Mod+Shift+arrow` moves the focus to it |
 
 ## Roll back
 
