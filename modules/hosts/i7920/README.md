@@ -233,6 +233,39 @@ At the greeter, enter your user name and look at the camera. At the lock screen,
 
 Howdy keeps the face models in `/var/lib/howdy/models`, outside this repository. Only root can change them. Only root and members of the `howdy` group can read them, and your user is the only member. `sudo howdy list` shows them, and `sudo howdy clear` deletes them.
 
+## Save power
+
+Noctalia hooks run the `power-mode` script at login and when the battery state changes. The script sets the power profile through power-profiles-daemon and the `eDP-1` mode through Niri.
+
+| Power source | Power profile | `eDP-1` mode        |
+| ------------ | ------------- | ------------------- |
+| AC           | `balanced`    | `1920x1080@144.000` |
+| Battery      | `power-saver` | `1920x1080@60.004`  |
+
+The script reads UPower `OnBattery` and applies the matching row at login. After that, it applies a row only when the power source changes. A profile that you choose in the control center stays until you plug in or unplug the charger, or until Noctalia restarts. The profile and the mode stay the same across suspend. If you plug in or unplug the charger during suspend, the script applies the new row after resume. The script empties the record at login and before it changes a setting. It writes the record only after it sets both the profile and the mode. If a run fails partway, the record stays empty, so the next hook applies the row again.
+
+The on-machine survey measured these power draws:
+
+| Setting                  | Power draw |
+| ------------------------ | ---------- |
+| `balanced` and 144 Hz    | 16.80 W    |
+| `power-saver` and 144 Hz | 15.24 W    |
+| `power-saver` and 60 Hz  | 12.89 W    |
+
+The survey also found 14.6% battery health, a CPU temperature of 44 °C, and an SSD temperature of 44.9 °C.
+
+These settings stay unchanged:
+
+- `hardware.nvidia.powerManagement.finegrained` stays off. The GTX 1060 is a Pascal GPU, so this configuration does not force NVIDIA runtime D3 on it.
+- Fan control is unchanged.
+- Periodic TRIM already runs through the NixOS `fstrim.timer`.
+
+To measure again, unplug the charger and run this command. `energy-rate` is the power draw, and `capacity` is the battery health.
+
+```sh
+upower -i "$(upower -e | grep BAT)"
+```
+
 ## Check the desktop
 
 Check these on the machine after you move to Niri.
@@ -243,6 +276,12 @@ Check these on the machine after you move to Niri.
 | Run `journalctl --user -u niri -b \| grep 'render node'` and `ls -l /dev/dri/by-path/pci-0000:00:02.0-render`           | Both name the same `renderD` device                               |
 | Run `nix shell nixpkgs#mesa-demos -c nvidia-offload glxinfo -B`                                                         | The renderer is NVIDIA                                            |
 | Unplug the charger                                                                                                      | The bar shows the battery level and that it discharges            |
+| Unplug the charger, then run `powerprofilesctl get` and `niri msg outputs`                                              | `power-saver`, and `eDP-1` shows `1920x1080 @ 60.004 Hz`          |
+| Plug in the charger, then run the same two commands                                                                     | `balanced`, and `eDP-1` shows `1920x1080 @ 144.000 Hz`            |
+| On battery, log out and log in. Then run the same two commands                                                          | `power-saver`, and `eDP-1` shows `1920x1080 @ 60.004 Hz`          |
+| On AC, suspend, unplug the charger, resume, and unlock. Then run the same two commands                                  | `power-saver`, and `eDP-1` shows `1920x1080 @ 60.004 Hz`          |
+| On AC, choose `performance` in the control center. Wait until the battery is fully charged                              | `powerprofilesctl get` still prints `performance`                 |
+| Run `systemctl status fstrim.timer`                                                                                     | The timer is active                                               |
 | Connect to Wi-Fi and to a Bluetooth device from the control center                                                      | Both connect, and Wi-Fi reconnects after a restart                |
 | Press the volume, mute, and brightness keys                                                                             | The level changes and shows on the screen                         |
 | Run `noctalia msg notification-show test`                                                                               | A notification shows                                              |
