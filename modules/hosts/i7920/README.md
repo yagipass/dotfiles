@@ -242,7 +242,7 @@ Noctalia hooks run the `power-mode` script at login and when the battery state c
 | AC           | `balanced`    | `1920x1080@144.000` |
 | Battery      | `power-saver` | `1920x1080@60.004`  |
 
-The script reads UPower `OnBattery` and applies the matching row at login. After that, it applies a row only when the power source changes. A profile that you choose in the control center stays until you plug in or unplug the charger. The profile and the mode stay the same across suspend. If you plug in or unplug the charger during suspend, the script applies the new row after resume. If the script cannot read `OnBattery` or power-profiles-daemon rejects the profile, the script changes nothing and records nothing, so the next hook tries again.
+The script reads UPower `OnBattery` and applies the matching row at login. After that, it applies a row only when the power source changes. A profile that you choose in the control center stays until you plug in or unplug the charger, or until Noctalia restarts. The profile and the mode stay the same across suspend. If you plug in or unplug the charger during suspend, the script applies the new row after resume. The script empties the record at login and before it changes a setting. It writes the record only after it sets both the profile and the mode. If a run fails partway, the record stays empty, so the next hook applies the row again.
 
 The on-machine survey measured these power draws:
 
