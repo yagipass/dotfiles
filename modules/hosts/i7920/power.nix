@@ -7,12 +7,11 @@
       ...
     }:
     let
-      noctalia = config.home-manager.users.${config.host.username}.programs.noctalia.package;
       power-mode = pkgs.writeShellApplication {
         name = "power-mode";
         runtimeInputs = [
           config.programs.niri.package
-          noctalia
+          config.services.power-profiles-daemon.package
           config.systemd.package
           pkgs.util-linux
         ];
