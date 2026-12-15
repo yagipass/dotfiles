@@ -239,7 +239,7 @@ In every app except Ghostty, xremap turns these keys into the `Ctrl` keys that L
 
 - Ghostty copies and pastes with `Mod+C` and `Mod+V` itself, and keeps `Ctrl+C`, `Ctrl+D`, and `Ctrl+Z` for the terminal.
 - Where an app key and an OmniWM window key are the same, the window key wins. These are `Mod+1` to `Mod+9`, the arrows, `Mod+-`, `Mod+^`, `Mod+,`, `Mod+.`, `Mod+Return`, and `Mod+Shift+F`. In apps, use `Ctrl` for them, such as `Ctrl+1` for the first tab. `Mod+T` is the one exception. It opens a tab, and `Mod+Ctrl+T` shows the column as tabs.
-- CapsLock is another `Ctrl`, also at the greeter and on the text console. Both `Ctrl` keys stay.
+- CapsLock is another `Ctrl`, also at the greeter and on the text console. Both `Ctrl` keys stay. While xremap runs, it turns CapsLock into the left `Ctrl` before it matches keys, so `Mod+CapsLock+C` works like `Mod+Ctrl+C`. XKB changes CapsLock only when xremap does not run, so no key press is changed twice.
 - xremap starts and stops with Niri. A udev rule gives the user of the active local session access to keyboards and `/dev/uinput`, so your user is in neither the `input` nor the `uinput` group.
 - `Mod+Alt+Escape` stops the app keys, and `systemctl --user start xremap` starts them again. If the keyboard stops responding, log out from the session menu with the touchpad, which stops xremap. To remove the app keys for good, delete `modules/xremap`.
 - Workspaces 1 to 9 always exist, as in OmniWM. Niri adds an empty workspace below them.
@@ -344,8 +344,9 @@ Check these on the machine after you move to Niri.
 | In Ghostty, copy text with `Mod+C` and paste it with `Mod+V`                                                            | The text is pasted                                                |
 | In Ghostty, run `sleep 10` and press `Ctrl+Z`. Run `fg`, press `Ctrl+C`, then press `Ctrl+D`                            | `sleep` stops, resumes, and ends, and `Ctrl+D` ends the shell     |
 | Press `CapsLock+C` during `sleep 10` in Ghostty, and `CapsLock+A` with Mozc on in Chrome                                | CapsLock works as `Ctrl`, with and without Mozc                   |
-| Suspend and resume, and replug a USB keyboard. Then press `Mod+C` and `Mod+V` in Chrome                                 | The app keys still work                                           |
-| Press `Mod+Alt+Escape`, then `Mod+C` in Chrome. Then run `systemctl --user start xremap`                                | `Mod+C` stops copying until xremap starts again                   |
+| In Chrome, press `Mod+Ctrl+T`, then `Mod+CapsLock+T`                                                                    | The column shows as tabs, then as before. No browser tab opens    |
+| Suspend and resume, and replug a USB keyboard. Then press `Mod+C`, `Mod+V`, and `CapsLock+A` in Chrome                  | The app keys and CapsLock still work                              |
+| Press `Mod+Alt+Escape`, then `Mod+C` and `CapsLock+A` in Chrome. Then run `systemctl --user start xremap`               | `Mod+C` stops copying until xremap starts. CapsLock stays `Ctrl`  |
 
 ## Roll back
 

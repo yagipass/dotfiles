@@ -1,3 +1,8 @@
+modmap:
+  - name: CapsLock as Ctrl
+    remap:
+      CapsLock: Ctrl_L
+
 keymap:
   - name: macOS-like app keys
     application:
