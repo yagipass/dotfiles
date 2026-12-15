@@ -6,7 +6,7 @@ modmap:
 keymap:
   - name: macOS-like app keys
     application:
-      not: [com.mitchellh.ghostty]
+      not: [com.mitchellh.ghostty, /^$/]
     exact_match: true
     remap:
       Super-a: C-a
