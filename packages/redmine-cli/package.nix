@@ -8,14 +8,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "redmine-cli";
-  version = "2.20.4";
+  version = "2.20.5";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "aarondpn";
     repo = "redmine-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5yG0aafTGD2oH6tMJxkemLvxrqk69pCRB/DXsSFoJk0=";
+    hash = "sha256-9hDtB0r+7so+bQT+dtGmVeJZIwF5GpVsGl3G1OZprG8=";
   };
 
   vendorHash = "sha256-wAr5h9lkHUgRH9uje12d/Mwn6+1Bf/Xk1TX9f6BaPvg=";
