@@ -29,7 +29,7 @@ update:
   @just update-{{host}}
 
 # Update every input regardless of host (used by CI).
-update-all: update-flake _update-node-packages _update-jmc _update-pnpm _update-gh-infra _update-jactionlint _update-redmine-cli _update-zabrze _update-ite8291r3-ctl _update-cccc _update-caddy fmt
+update-all: update-flake _update-node-packages _update-jmc _update-pnpm _update-gh-infra _update-arbitre _update-redmine-cli _update-zabrze _update-ite8291r3-ctl _update-cccc _update-caddy fmt
 
 # Update flake.lock only.
 update-flake:
@@ -47,8 +47,8 @@ update-pnpm: _update-pnpm fmt lint
 # Update Nix-wrapped gh-infra.
 update-gh-infra: _update-gh-infra fmt lint
 
-# Update Nix-wrapped jactionlint.
-update-jactionlint: _update-jactionlint fmt lint
+# Update Nix-wrapped arbitre.
+update-arbitre: _update-arbitre fmt lint
 
 # Update Nix-wrapped redmine-cli.
 update-redmine-cli: _update-redmine-cli fmt lint
@@ -99,8 +99,8 @@ _update-gh-infra:
   nix-update --flake gh-infra --use-github-releases --version-regex '^v([0-9.]+)$'
 
 [private]
-_update-jactionlint:
-  nix-update --flake jactionlint --use-github-releases --version-regex '^v([0-9.]+)$'
+_update-arbitre:
+  nix-update --flake arbitre --use-github-releases --version-regex '^v([0-9.]+)$'
 
 [private]
 _update-redmine-cli:
