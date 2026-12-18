@@ -22,7 +22,7 @@
           zabrze
           ite8291r3-ctl
           gh-infra
-          jactionlint
+          arbitre
           redmine-cli
           cccc
           pnpm

@@ -23,18 +23,21 @@
           package = config.treefmt.build.wrapper;
         };
         statix.enable = true;
-        jactionlint = {
+        arbitre = {
           enable = true;
           files = "^\\.github/workflows/";
           types = [ "yaml" ];
-          package = self'.packages.jactionlint;
-          entry = lib.getExe self'.packages.jactionlint;
+          package = self'.packages.arbitre;
+          entry = lib.getExe self'.packages.arbitre;
         };
         shellcheck = {
           enable = true;
           excludes = [ "^\\.envrc$" ];
         };
-        typos.enable = true;
+        typos = {
+          enable = true;
+          settings.config.default.extend-words.arbitre = "arbitre";
+        };
         gitleaks.enable = true;
       };
     };
