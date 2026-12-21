@@ -7,17 +7,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zabrze";
-  version = "0.7.3";
+  version = "0.7.4";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Ryooooooga";
     repo = "zabrze";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OmwU7/SQqEAzZo7/Eix3yc+VLEU6+/NIiALvpU3PlKA=";
+    hash = "sha256-Kf+erEMQvne3FfN00rWEp/CbSx+skyT3oCAr+JzGbZ8=";
   };
 
-  cargoHash = "sha256-9UZSOXTWvX9jPE0crGb/hUpemuVhEGgyzs+HL3QwIgg=";
+  cargoHash = "sha256-8R8tNmLZ0J/27W8DivFyPhDg0ZUguAFgtCtOszj1NOs=";
 
   cargoTestFlags = [ "--bins" ];
 
