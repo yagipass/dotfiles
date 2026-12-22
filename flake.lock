@@ -49,11 +49,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797737907,
-        "narHash": "sha256-Ev2O+Kt7p4DHtfto/U10WEBl4OjIYg40keIGbyHAXBs=",
+        "lastModified": 1797899967,
+        "narHash": "sha256-s1VY9ug2ASnlgneaoyrKnvLqZzhXbJACgDNgLnGM0vU=",
         "owner": "yagipass",
         "repo": "ajmx",
-        "rev": "eea5e45f0531dc181c1388d3fa4d3a69d7a795b2",
+        "rev": "efc3105f27817237720b24b1ec25094f267df557",
         "type": "github"
       },
       "original": {
@@ -418,11 +418,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797815796,
-        "narHash": "sha256-DVhh6FBWhNCP/NzgtHKktI8FXm163JDjpX1DCwShFcg=",
+        "lastModified": 1797895189,
+        "narHash": "sha256-2V/4Rjnoj03zHPd8u4Y1iREXmCli9cF/SktcbP6Ge4I=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "1292bd7ad19090ec8257dbbc5ad5eda19e065f0a",
+        "rev": "85679df5b9599b65f9585b2cd0a763839bc3b5e5",
         "type": "github"
       },
       "original": {
@@ -455,11 +455,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797878705,
-        "narHash": "sha256-c02fNTlrJp7T/xHG1r+ZLrlHVb33an8bf7fpAgGUTk0=",
+        "lastModified": 1797900442,
+        "narHash": "sha256-MS3aw4UQtPSK85AXI+59ND6oyNSQL6DNlGU7KAcAvn8=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "24dcea6f035be5079c0f5925a1fcb9bd150310a1",
+        "rev": "7d5bc99b10c70416faeb2003124c8c4defaee5f2",
         "type": "github"
       },
       "original": {
@@ -492,11 +492,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1797736087,
-        "narHash": "sha256-9XRRGs7dciV4UxbiXHY09mR45cR5WVO+eFkUCcXGhDg=",
+        "lastModified": 1797899981,
+        "narHash": "sha256-/sAZgJKimj0CuunmPdYNjAouuH2da3SCCThdPBSJIis=",
         "owner": "yagipass",
         "repo": "nestodo",
-        "rev": "af48246b4f6de5366cc4bcf8d2f06d166c100058",
+        "rev": "e7f2d10912f197512a901c3ddc15905bd8a302ea",
         "type": "github"
       },
       "original": {
@@ -635,11 +635,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797793478,
-        "narHash": "sha256-nGXTmXryp3BAT0o1+9aIglZamMt4WvRBkyfuPrqsJdA=",
+        "lastModified": 1797880384,
+        "narHash": "sha256-tZXP8XZSMiMuZqwcfOG624w2TnzwPvjw+XQy3TlAx2c=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "8d0b311c9200c1e0aa4df0c62c4e2a88c406c93c",
+        "rev": "454e206ebf0303e69e9ad491cd95cf00dbd01055",
         "type": "github"
       },
       "original": {
@@ -797,11 +797,11 @@
         "treefmt-nix": "treefmt-nix_4"
       },
       "locked": {
-        "lastModified": 1797739498,
-        "narHash": "sha256-KBow8aKbzDTqd7JP7LYsBLKAL6PcaMAAJue1IwLD9RE=",
+        "lastModified": 1797899964,
+        "narHash": "sha256-sMzWc+jR5+12phxFsDmacrpt4Q3DuiF1Zd2bTkbcI7g=",
         "owner": "yagipass",
         "repo": "verbatime",
-        "rev": "3f828cefba565446870ff43b5e9e123787d89b3f",
+        "rev": "ce8bb173e2cefe73c47ec7731d0a4abfabdf86c3",
         "type": "github"
       },
       "original": {
