@@ -66,6 +66,7 @@ jobs:
     needs: update
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: Update
     permissions:
       contents: read
     steps:
