@@ -91,6 +91,15 @@ spec:
         creation: false
         required_linear_history: false
         required_signatures: false
+        required_status_checks:
+          strict_required_status_checks_policy: false
+          contexts:
+            - context: check-linux
+              app: github-actions
+            - context: check-darwin
+              app: github-actions
+            - context: check-i7920
+              app: github-actions
   actions:
     enabled: true
     allowed_actions: all
