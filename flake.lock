@@ -49,11 +49,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1798246862,
-        "narHash": "sha256-bMTw/dUkrGs0Q0v9mLwAJvNiJbW5WGIS77cWwhWCHmk=",
+        "lastModified": 1798262280,
+        "narHash": "sha256-savwLhIBm8MuOH3kGZST5aXZEwwF3Tk/7QGx8zGhze4=",
         "owner": "yagipass",
         "repo": "ajmx",
-        "rev": "1d3407a97570174ad7922a3febeca347b0f78c59",
+        "rev": "052db8bcb44c36f6c842b0d613c407fc152a5980",
         "type": "github"
       },
       "original": {
@@ -455,11 +455,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798245302,
-        "narHash": "sha256-3A6wskfuXU1Dugv+0Gszlv8JIgfxgqEwDyc6IuLw0X8=",
+        "lastModified": 1798331093,
+        "narHash": "sha256-r2bbca9F7hyij4bTbYXmfng7PL6JkxAu6MVQ2XIVT8g=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "a83a6b434d3ab1083723be6a6da99790f0fcf6bd",
+        "rev": "33b71a9e5d5c3376f0330f3af296e1572e4b3487",
         "type": "github"
       },
       "original": {
@@ -492,11 +492,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1798245862,
-        "narHash": "sha256-MP27b5UGPctNx6hMg/YpWpufL68FJVgPHO7MuUIB2vc=",
+        "lastModified": 1798263863,
+        "narHash": "sha256-r7zy0DiHvfrmhSmyJiKWIxJDb6uX50551NTfbd4f510=",
         "owner": "yagipass",
         "repo": "nestodo",
-        "rev": "438278c1b8dcf0c33cbb01726bae6cf109747522",
+        "rev": "d8db823735a79848946163b4da3a7fbbd0bbd339",
         "type": "github"
       },
       "original": {
@@ -582,11 +582,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1797493581,
-        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+        "lastModified": 1798117420,
+        "narHash": "sha256-3JbMOm22c9+edqJPdHHyrNy2zn7h1H2W5NJuYBT8C/M=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+        "rev": "c6886d43ba48ee635b6fdd0959ce725b4d72efd2",
         "type": "github"
       },
       "original": {
@@ -635,11 +635,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798072407,
-        "narHash": "sha256-DGA/a9jHyTB1qAedgil4eMT6clkTAQgRlUFwGGxNM2g=",
+        "lastModified": 1798276497,
+        "narHash": "sha256-IZGtjjYusNZOTJduSlwYMMcNYdF+Z9QtldmZjiyylVE=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "4990542c2812b4edc6da6148cc95446eeb444096",
+        "rev": "75567806512148785942533c525e9a6f11d6ee3b",
         "type": "github"
       },
       "original": {
