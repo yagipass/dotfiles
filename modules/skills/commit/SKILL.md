@@ -51,8 +51,8 @@ example `feat/add-eclipse-rcp`.
    ```
 
 6. Run `git log -1 --stat` and report the branch, subject, and body. If a
-   pre-commit hook fails, report the cause and stop. Do not retry, fix, or
-   bypass it.
+   pre-commit hook fails, fix the cause, restage, and retry up to twice, then
+   report the cause and stop. Never bypass it.
 
 ## Message format
 
