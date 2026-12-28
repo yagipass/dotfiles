@@ -8,17 +8,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cccc";
-  version = "1.10.3";
+  version = "1.11.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "moznion";
     repo = "cccc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kfsUjkpZi1HXjt9re7BDoIZ/jnw0V+Xz7eNCHbckvVo=";
+    hash = "sha256-TDVa/AfWqAoKMkjHmzuo55P5YIcv7vmkbnM2OJPdI8U=";
   };
 
-  cargoHash = "sha256-HJ0sG7IkFoGRidprLnAZOU2mzO/5doVqk3KeHzmLYDc=";
+  cargoHash = "sha256-iI/meaqiTLjAu+yGWwZwbcWVm3mqHZYOSYM+dxrNxNk=";
 
   nativeBuildInputs = [ rustPlatform.bindgenHook ];
 
