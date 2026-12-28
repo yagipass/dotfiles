@@ -25,6 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoBuildFlags = [
     "--package"
     "cccc-cli"
+    "--ignore-rust-version"
   ];
   cargoTestFlags = finalAttrs.cargoBuildFlags;
 
