@@ -7,14 +7,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "gh-infra";
-  version = "0.26.1";
+  version = "0.27.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "babarot";
     repo = "gh-infra";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LvnWFgrkxVNZWIyadyVuBYx8r4M9Lj1N1r754JfEBpc=";
+    hash = "sha256-ZOB55Jtk0K5ziXf/3WZ72ZzQKEnWVGk7+sEmrIblTuU=";
   };
 
   vendorHash = "sha256-A1hMHgnm37IVq1oCJZsf1/mvJLCSe43qFiWMcWN1+Ps=";
