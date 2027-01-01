@@ -14,17 +14,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "arbitre";
-  version = "3.2.0";
+  version = "3.3.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "arbitre";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ub8JLkw7vcxTZ/DPKiA+nrFB3g7PQeaGWOVy+tTbWcM=";
+    hash = "sha256-1GqxWjevc3SX1Dr7JAmS9GJEprCJk/mYVao+mcYlE2g=";
   };
 
-  cargoHash = "sha256-WcpYuNxxDaFYPwqP5mx+trG6RzlDjy7FBavs74shQiY=";
+  cargoHash = "sha256-WxCOQvV0anA8EO0cZtNrg3qqu1BMHtRa+z+ZKRJf0XI=";
 
   nativeBuildInputs = [ pkg-config ];
 
